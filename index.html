@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 11 Biology — Conceptual Notes &amp; 3D Visuals</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Myanmar', 'system-ui', 'sans-serif'],
+            myanmar: ['Noto Sans Myanmar', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+      background: radial-gradient(circle at top left, #ecfdf5 0%, #f8fafc 45%, #f0f9ff 100%);
+      color: #0f172a;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+    }
+    .chapter-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .chapter-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -12px rgba(15, 23, 42, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-emerald-100/80 bg-white/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 truncate">Grade 11 Biology</h1>
+          <p class="text-xs text-slate-500 truncate">Conceptual Notes, 3D Models &amp; Diagrams</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-emerald-800">
+          <span>တိုးတက်မှု:</span>
+          <span id="progressCount" class="font-bold">0 / 6</span>
+        </div>
+        <button id="resetProgressBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-800 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition">
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <!-- Hero Section -->
+    <section class="glass-card rounded-3xl border border-emerald-100 shadow-sm p-6 sm:p-8 mb-8 relative overflow-hidden">
+      <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-emerald-100/60 blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-sky-100/60 blur-2xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-semibold mb-3">
+            <span>Myanmar New Curriculum • 6 Chapters • 270 Pages</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-2">
+            အခန်းအလိုက် ဇီဝဗေဒ သဘောတရား မှတ်စုများ
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Grade 11 Biology သင်ရိုးသစ် အခန်း (၁) မှ (၆) အထိ ခေါင်းစဉ်တစ်ခုချင်းစီကို Article ပုံစံ ရှင်းလင်းချက်များ၊ 3D ပုံရိပ်များ၊ Diagram များဖြင့် လေ့လာနိုင်ရန် အခန်းရွေးချယ်သည့် Index Portal ဖြစ်ပါသည်။
+          </p>
+        </div>
+
+        <!-- Progress Card -->
+        <div class="bg-white/90 border border-slate-200/80 rounded-2xl p-4 sm:p-5 min-w-[240px] shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+            <span>လေ့လာပြီးစီးမှု</span>
+            <span id="progressPercent" class="text-emerald-700">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mb-3">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            အခန်းတစ်ခုချင်းစီအတွက် <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">chapter1.html</code> မှ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[11px]">chapter6.html</code> အထိ ဖိုင်များ ချိတ်ဆက်ထားပါသည်။
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+      <div class="relative flex-1 max-w-md">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input id="searchInput" type="text" placeholder="ခေါင်းစဉ် သို့မဟုတ် စာလုံးရှာရန် (ဥပမာ - DNA, Mitosis, ATP)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">
+          အားလုံး (6)
+        </button>
+        <button type="button" data-filter="pending" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+          မလေ့လာရသေး
+        </button>
+        <button type="button" data-filter="done" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+          ပြီးစီးပြီး
+        </button>
+      </div>
+    </section>
+
+    <!-- Chapter Grid -->
+    <section id="chapterGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white/70 rounded-2xl border border-slate-200">
+      <p class="text-sm font-semibold text-slate-700 mb-1">ရှာဖွေမှုနှင့် ကိုက်ညီသော အခန်း မတွေ့ရှိပါ</p>
+      <p class="text-xs text-slate-500">အခြား keyword ဖြင့် ပြန်လည်ရှာဖွေကြည့်ပါ။</p>
+    </div>
+  </main>
+
+  <!-- Chapter Outline Modal -->
+  <div id="outlineModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-start justify-between gap-4 bg-slate-50/70">
+        <div>
+          <span id="modalBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1"></span>
+          <h3 id="modalTitle" class="text-lg font-bold text-slate-900"></h3>
+          <p id="modalSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-5 text-sm"></div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-3">
+        <span id="modalFileHint" class="text-xs text-slate-500 font-mono"></span>
+        <button id="modalOpenBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shadow-sm">
+          <span>Article ဖတ်ရှုရန်</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white/70 py-5 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 Created by Cranberry • Grade 11 Biology (New Curriculum)</p>
+      <p>Source: G-11 Bio အထူးထုတ် (Pages 1–270)</p>
+    </div>
+  </footer>
+
+  <script>
+    const CHAPTERS = [
+      {
+        id: 1,
+        file: "chapter1.html",
+        titleEn: "Introduction to Biology",
+        titleMy: "ဇီဝဗေဒမိတ်ဆက်",
+        pages: "pp. 1–35 (35 pages)",
+        reviewCount: 23,
+        accent: "from-emerald-500 to-teal-600",
+        badgeBg: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        description: "ဇီဝဗေဒ၏ အရေးပါပုံ၊ အခြားသိပ္ပံဘာသာရပ်များနှင့် ဆက်စပ်မှု၊ သက်ရှိများ အမျိုးအစားခွဲခြားခြင်း၊ အဏုကြည့်မှန်ပြောင်းနှင့် ဇီဝနည်းပညာ (Biotechnology) သဘောတရားများ။",
+        visuals: ["3D Light & Electron Microscope", "3D Industrial Fermenter", "Dichotomous Key Diagram"],
+        sections: [
+          { code: "1.1", title: "The Importance of Biology & Links to Other Sciences", pages: "pp. 2–4", note: "Pure vs. Applied Biology, Biophysics, Biochemistry, Biogeography, Biometry" },
+          { code: "1.1.2", title: "Identification and Classification of Living Things", pages: "pp. 5–10", note: "Taxonomy, 8 Taxa (3 Domains + 7 Levels), Cladistics & Dichotomous Keys" },
+          { code: "1.2", title: "Microscopy", pages: "pp. 11–16", note: "Light Microscope vs. TEM / SEM, Magnification (M = I / A) & Resolution" },
+          { code: "1.4", title: "Biotechnology & Microorganisms", pages: "pp. 17–27", note: "Traditional & Modern Biotechnology, Biofuels, Bread, Yoghurt, Cheese, Wine, Beer, Batch vs. Continuous Fermenters" },
+          { code: "1.5", title: "Enzymes Use in Industry", pages: "pp. 27–29", note: "Biological Washing Powders (Proteases & Lipases) & Fruit Juice Extraction (Pectinases)" }
+        ]
+      },
+      {
+        id: 2,
+        file: "chapter2.html",
+        titleEn: "Biological Molecules & Movement In and Out of Cell",
+        titleMy: "ဇီဝမော်လီကျူးများနှင့် ဆဲလ်အတွင်းအပြင် ရွေ့လျားမှု",
+        pages: "pp. 36–97 (62 pages)",
+        reviewCount: 35,
+        accent: "from-sky-500 to-blue-600",
+        badgeBg: "bg-sky-50 text-sky-700 border-sky-200",
+        description: "ရေ၏ ဂုဏ်သတ္တိများ၊ ကာဗိုဟိုက်ဒရိတ်၊ လစ်ပစ်၊ ပရိုတင်း၊ အင်ဇိုင်း၊ နျူကလိယအက်ဆစ် (DNA/RNA) နှင့် ဆဲလ်အမြှေးပါးဖြတ်သန်းမှု ယန္တရားများ။",
+        visuals: ["3D DNA Double Helix", "3D Phospholipid Bilayer", "Osmosis & Active Transport Diagram"],
+        sections: [
+          { code: "1.1.1", title: "Water", pages: "pp. 36–41", note: "Polarity, Hydrogen Bonds & 6 Key Properties of Water" },
+          { code: "1.1.2", title: "Carbohydrates", pages: "pp. 42–49", note: "Monosaccharides, Disaccharides (Maltose, Sucrose, Lactose) & Polysaccharides (Starch, Glycogen, Cellulose, Chitin)" },
+          { code: "1.1.3", title: "Lipids & Proteins", pages: "pp. 50–59", note: "Triglycerides, Saturated vs. Unsaturated Fats, Amino Acids & 4 Protein Structure Levels" },
+          { code: "1.1.5–1.1.6", title: "Enzymes, Vitamins & Nucleic Acids", pages: "pp. 60–70", note: "Lock & Key Model, Cofactors (NAD), Vitamins A–D, Purines/Pyrimidines, DNA vs. RNA" },
+          { code: "1.2", title: "Cell Membrane & Transport", pages: "pp. 70–89", note: "Fluid Mosaic Model, Diffusion, Facilitated Diffusion, Osmosis, Active Transport & Endocytosis/Exocytosis" }
+        ]
+      },
+      {
+        id: 3,
+        file: "chapter3.html",
+        titleEn: "Photosynthesis and Respiration",
+        titleMy: "အလင်းမှီအစာဖွဲ့ခြင်းနှင့် အသက်ရှူခြင်းဖြစ်စဉ်",
+        pages: "pp. 98–128 (31 pages)",
+        reviewCount: 27,
+        accent: "from-lime-500 to-emerald-600",
+        badgeBg: "bg-lime-50 text-lime-700 border-lime-200",
+        description: "သစ်ရွက်တည်ဆောက်ပုံ၊ ကလိုရိုပလတ်စ်အတွင်း Light နှင့် Dark Reaction များ၊ မိုက်တိုကွန်ဒရီးယားအတွင်း Aerobic/Anaerobic Respiration နှင့် ATP စွမ်းအင်။",
+        visuals: ["3D Chloroplast & Leaf Cross-Section", "3D Mitochondrion", "Photosynthesis–Respiration Cycle"],
+        sections: [
+          { code: "3.1.1", title: "Structure of a Leaf & Chloroplast", pages: "pp. 99–104", note: "Epidermis, Palisade & Spongy Mesophyll, Chlorophyll Absorption (480 nm & 700 nm)" },
+          { code: "3.1.2–3.1.4", title: "Reactions, Limiting Factors & Experiments", pages: "pp. 105–111", note: "Light & Dark Reactions, Light/Temp/CO₂ Factors & Destarching Experiments 1–3" },
+          { code: "3.2", title: "Process of Respiration & ATP", pages: "pp. 112–123", note: "Mitochondria, Aerobic (2830 kJ), Anaerobic (Alcohol & Lactic Acid / Oxygen Debt) & ATP Uses" },
+          { code: "3.3", title: "Relationship Between Photosynthesis & Respiration", pages: "pp. 123–124", note: "Energy & Gas Exchange Balance Diagram & Comparison" }
+        ]
+      },
+      {
+        id: 4,
+        file: "chapter4.html",
+        titleEn: "Life Sustaining Systems",
+        titleMy: "သက်ရှိထိန်းသိမ်းရေး စနစ်များ",
+        pages: "pp. 129–171 (43 pages)",
+        reviewCount: 35,
+        accent: "from-cyan-500 to-teal-600",
+        badgeBg: "bg-cyan-50 text-cyan-700 border-cyan-200",
+        description: "ရေနေနှင့် ကုန်းနေသတ္တဝါများ၏ အသက်ရှူစနစ်၊ ဓာတ်ငွေ့ဖလှယ်ခြင်း၊ အပင်နှင့် သတ္တဝါများ၏ Homeostasis၊ ကျောက်ကပ် Nephrons နှင့် Feedback စနစ်များ။",
+        visuals: ["3D Alveoli & Breathing Mechanics", "3D Kidney Nephron", "Negative & Positive Feedback Loops"],
+        sections: [
+          { code: "4.1", title: "Mechanisms of Breathing", pages: "pp. 129–137", note: "Counter-current Gill Flow, Lungs/Tracheae/Book Lungs & Human Respiratory System (15 Structures)" },
+          { code: "4.2", title: "Exchange & Transport of Gases", pages: "pp. 137–146", note: "Stomata, Lenticels, 700M Alveoli (60 m² Surface Area) & Gas Transport" },
+          { code: "4.3.1–4.3.2", title: "Homeostasis in Plants & Animals", pages: "pp. 146–161", note: "Transpiration, Guttation, Hypothalamus Thermoregulation, Insulin/Glucagon & Kidney Osmoregulation" },
+          { code: "4.3.3", title: "Negative & Positive Feedback", pages: "pp. 162–164", note: "ADH Water Balance (Negative) & Ethylene Ripening / Oxytocin Breastfeeding (Positive)" }
+        ]
+      },
+      {
+        id: 5,
+        file: "chapter5.html",
+        titleEn: "Continuation of Life",
+        titleMy: "သက်ရှိမျိုးဆက် ပြန့်ပွားခြင်း",
+        pages: "pp. 172–225 (54 pages)",
+        reviewCount: 24,
+        accent: "from-violet-500 to-purple-600",
+        badgeBg: "bg-violet-50 text-violet-700 border-violet-200",
+        description: "ဆဲလ်ပွားခြင်း (Mitosis & Meiosis)၊ Mendel ၏ မျိုးရိုးဗီဇ နိယာမများ၊ ဗီဇပြောင်းလဲခြင်း (Mutation)၊ ဆင့်ကဲဖြစ်စဉ် (Evolution) နှင့် Nature vs. Nurture။",
+        visuals: ["3D Mitosis & Meiosis Phases", "Interactive Punnett Square", "Natural vs. Artificial Selection Diagram"],
+        sections: [
+          { code: "5.1", title: "Cell Cycle, Mitosis & Meiosis", pages: "pp. 172–184", note: "Interphase, Mitotic Stages, Meiosis I & II & Comparison Tables" },
+          { code: "5.2", title: "Patterns of Inheritance", pages: "pp. 185–199", note: "Mendel's Laws, Testcross, Codominance, Incomplete Dominance, ABO Multiple Alleles & XY Sex Determination" },
+          { code: "5.3", title: "Mutation and Variation", pages: "pp. 199–206", note: "Trisomy 21 (Down's), Albinism, Cystic Fibrosis, Sickle-Cell, Huntington's & Continuous/Discontinuous Variation" },
+          { code: "5.4–5.5", title: "Evolution, Adaptation & Nature vs. Nurture", pages: "pp. 207–215", note: "Camel Adaptations, Natural & Artificial Selection (Brassica oleracea) & Nature vs. Nurture" }
+        ]
+      },
+      {
+        id: 6,
+        file: "chapter6.html",
+        titleEn: "Environmental Biology",
+        titleMy: "ပတ်ဝန်းကျင်ဆိုင်ရာ ဇီဝဗေဒ",
+        pages: "pp. 226–270 (45 pages)",
+        reviewCount: 28,
+        accent: "from-amber-500 to-orange-600",
+        badgeBg: "bg-amber-50 text-amber-700 border-amber-200",
+        description: "ကမ္ဘာ့ဂေဟစနစ် (Ecosphere & Biomes)၊ အစာကွင်းဆက်နှင့် စွမ်းအင်ပိရမစ် (10% Rule)၊ Symbiosis၊ ညစ်ညမ်းမှု ၇ မျိုးနှင့် အာဟာရသံသရာ (Nutrient Cycles)။",
+        visuals: ["3D Ecological Energy Pyramid", "3D Nitrogen & Sulphur Cycles", "World Biomes Interactive Map"],
+        sections: [
+          { code: "6.1", title: "Ecosphere, Terrestrial Biomes & Aquatic Ecosystems", pages: "pp. 226–233", note: "Hydrosphere, Lithosphere, Atmosphere, Biosphere, 7 Terrestrial Biomes & Aquatic Zones" },
+          { code: "6.2", title: "Interactions & Ecological Pyramids", pages: "pp. 233–251", note: "Abiotic/Biotic Factors, Food Chains/Webs, 10% Energy Rule (10,000 → 10 kcal) & Symbiosis" },
+          { code: "6.3", title: "Environmental Pollution", pages: "pp. 251–254", note: "7 Types of Pollution: Air, Water, Land, Noise, Thermal, Light & Radioactive" },
+          { code: "6.4", title: "Nutrient Cycles", pages: "pp. 255–261", note: "Nitrogen Cycle, Phosphorus Cycle & Sulphur Cycle" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "g11_bio_completed_chapters_v1";
+    let completedChapters = new Set();
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            completedChapters = new Set(parsed);
+          }
+        }
+      } catch (e) {
+        completedChapters = new Set();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedChapters)));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function updateProgressUI() {
+      const doneCount = completedChapters.size;
+      const total = CHAPTERS.length;
+      const pct = Math.round((doneCount / total) * 100);
+      document.getElementById("progressCount").textContent = `${doneCount} / ${total}`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+    }
+
+    function toggleChapterDone(chapterId) {
+      if (completedChapters.has(chapterId)) {
+        completedChapters.delete(chapterId);
+      } else {
+        completedChapters.add(chapterId);
+      }
+      saveProgress();
+      updateProgressUI();
+      renderChapters();
+    }
+
+    function openOutlineModal(chapterId) {
+      const ch = CHAPTERS.find((c) => c.id === chapterId);
+      if (!ch) return;
+
+      document.getElementById("modalBadge").textContent = `Chapter ${ch.id} • ${ch.pages}`;
+      document.getElementById("modalTitle").textContent = ch.titleEn;
+      document.getElementById("modalSubtitle").textContent = ch.titleMy;
+      document.getElementById("modalFileHint").textContent = `Target file: ${ch.file}`;
+      document.getElementById("modalOpenBtn").setAttribute("data-target-file", ch.file);
+
+      const sectionsHtml = ch.sections.map((sec) => `
+        <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/60">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-semibold text-slate-900">${sec.code} — ${sec.title}</span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600 shrink-0">${sec.pages}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${sec.note}</p>
+        </div>
+      `).join("");
+
+      const visualsHtml = ch.visuals.map((v) => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          ${v}
+        </span>
+      `).join("");
+
+      document.getElementById("modalBody").innerHTML = `
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Planned 3D &amp; Diagram Modules</h4>
+          <div class="flex flex-wrap gap-2">${visualsHtml}</div>
+        </div>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Article Sections (From Textbook)</h4>
+          <div class="space-y-2.5">${sectionsHtml}</div>
+        </div>
+      `;
+
+      const modal = document.getElementById("outlineModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeOutlineModal() {
+      const modal = document.getElementById("outlineModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function matchesQuery(ch, q) {
+      if (!q) return true;
+      const haystack = [
+        `chapter ${ch.id}`,
+        ch.titleEn,
+        ch.titleMy,
+        ch.description,
+        ...ch.visuals,
+        ...ch.sections.map((s) => `${s.code} ${s.title} ${s.note}`)
+      ].join(" ").toLowerCase();
+      return haystack.includes(q.toLowerCase());
+    }
+
+    function renderChapters() {
+      const grid = document.getElementById("chapterGrid");
+      const empty = document.getElementById("emptyState");
+
+      const filtered = CHAPTERS.filter((ch) => {
+        const isDone = completedChapters.has(ch.id);
+        if (activeFilter === "done" && !isDone) return false;
+        if (activeFilter === "pending" && isDone) return false;
+        return matchesQuery(ch, searchQuery);
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map((ch) => {
+        const isDone = completedChapters.has(ch.id);
+        return `
+          <article class="chapter-card glass-card rounded-3xl border ${isDone ? "border-emerald-300 ring-1 ring-emerald-200/70" : "border-slate-200/90"} p-5 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3.5">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r ${ch.accent} text-white shadow-sm">
+                  Chapter ${ch.id}
+                </span>
+                <button type="button" data-toggle-done="${ch.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition ${isDone ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100"}">
+                  <span>${isDone ? "✓ ပြီးစီးပြီး" : "Mark Done"}</span>
+                </button>
+              </div>
+
+              <h3 class="text-base font-bold text-slate-900 leading-snug mb-1">${ch.titleEn}</h3>
+              <p class="text-sm font-semibold text-emerald-700 mb-2.5">${ch.titleMy}</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-4">${ch.description}</p>
+
+              <div class="flex flex-wrap gap-1.5 mb-4">
+                ${ch.visuals.map((v) => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md border ${ch.badgeBg}">${v}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="pt-3.5 border-t border-slate-100">
+              <div class="flex items-center justify-between text-[11px] text-slate-500 mb-3">
+                <span>${ch.pages}</span>
+                <span>Review: ${ch.reviewCount} Qs</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <a href="${ch.file}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-xs font-semibold transition">
+                  <span>အခန်းဖွင့်မည်</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+                <button type="button" data-open-outline="${ch.id}" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                  မာတိကာ
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadProgress();
+      updateProgressUI();
+      renderChapters();
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        renderChapters();
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            const isSelected = b === btn;
+            b.className = isSelected
+              ? "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white transition"
+              : "filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition";
+          });
+          renderChapters();
+        });
+      });
+
+      document.getElementById("chapterGrid").addEventListener("click", (e) => {
+        const toggleBtn = e.target.closest("[data-toggle-done]");
+        if (toggleBtn) {
+          toggleChapterDone(Number(toggleBtn.getAttribute("data-toggle-done")));
+          return;
+        }
+        const outlineBtn = e.target.closest("[data-open-outline]");
+        if (outlineBtn) {
+          openOutlineModal(Number(outlineBtn.getAttribute("data-open-outline")));
+        }
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        completedChapters.clear();
+        saveProgress();
+        updateProgressUI();
+        renderChapters();
+      });
+
+      document.getElementById("modalOpenBtn").addEventListener("click", (e) => {
+        const targetFile = e.currentTarget.getAttribute("data-target-file");
+        if (targetFile) {
+          window.location.href = targetFile;
+        }
+      });
+      document.getElementById("closeModalBtn").addEventListener("click", closeOutlineModal);
+      document.getElementById("outlineModal").addEventListener("click", (e) => {
+        if (e.target.id === "outlineModal") closeOutlineModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeOutlineModal();
+      });
+    });
+  </script>
+</body>
+</html>
