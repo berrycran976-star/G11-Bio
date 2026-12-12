@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 2: Biological Molecules &amp; Cell Transport — Grade 11 Biology</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .article-prose p {
+      line-height: 1.8;
+    }
+    .three-container {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+      cursor: grab;
+    }
+    .three-container:active {
+      cursor: grabbing;
+    }
+    .toc-link.active {
+      background-color: #f0f9ff;
+      color: #075985;
+      border-left-color: #0284c7;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="backIndexBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Index</span>
+        </button>
+        <button id="prevChapterBtn" type="button" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition shrink-0">
+          ← Ch 1
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800 shrink-0">Chapter 2</span>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Biological Molecules &amp; Cell Transport</h1>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate">ဇီဝမော်လီကျူးများနှင့် ဆဲလ်အတွင်းအပြင် ရွေ့လျားမှု • Pages 36–97</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="markCompleteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition">
+          Mark Complete
+        </button>
+        <button id="nextChapterBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white text-xs font-semibold transition">
+          <span>Ch 3</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Sidebar Table of Contents -->
+    <aside class="lg:col-span-3">
+      <div class="lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Chapter 2 Contents</h2>
+        <nav class="space-y-1 text-xs">
+          <a href="#sec-water" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">1.1.1 Water &amp; 6 Properties</a>
+          <a href="#sec-carbs" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">1.1.2 Carbohydrates</a>
+          <a href="#sec-lipids-proteins" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">1.1.3–4 Lipids &amp; Proteins</a>
+          <a href="#sec-enzymes-dna" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">1.1.5–6 Enzymes &amp; 3D DNA</a>
+          <a href="#sec-membrane" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">1.2 3D Membrane &amp; Osmosis</a>
+          <a href="#sec-quiz" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">Quick Concept Check</a>
+        </nav>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 px-2">
+          <p class="text-[11px] font-semibold text-slate-500 mb-1">Interactive Modules</p>
+          <ul class="text-[11px] text-slate-600 space-y-1">
+            <li>• Water Polarity &amp; Properties</li>
+            <li>• Protein Structure Explorer</li>
+            <li>• 3D DNA / RNA Helix</li>
+            <li>• 3D Phospholipid Bilayer</li>
+            <li>• Osmosis &amp; Tonicity Simulator</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Article Content -->
+    <main class="lg:col-span-9 space-y-10 article-prose">
+      <!-- Intro Banner -->
+      <section class="rounded-3xl bg-gradient-to-br from-sky-600 via-blue-700 to-slate-900 text-white p-6 sm:p-8 shadow-md">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-sky-100 text-xs font-semibold mb-3">
+          <span>Chapter 2 • Pages 36–97 (62 Pages) • Conceptual Study Article</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Biological Molecules &amp; Cell Transport</h2>
+        <p class="text-sm sm:text-base text-sky-50/90 leading-relaxed max-w-3xl">
+          သက်ရှိဆဲလ်များကို ဖွဲ့စည်းထားသော အခြေခံဇီဝမော်လီကျူးများ (Water, Carbohydrates, Lipids, Proteins, Enzymes, DNA/RNA) ၏ တည်ဆောက်ပုံနှင့် ဆဲလ်အမြှေးပါး (Cell Membrane) ကို ဖြတ်သန်း၍ ပစ္စည်းများ ရွေ့လျားပုံ ယန္တရားများကို 3D မော်ဒယ်များနှင့် Simulator များဖြင့် လေ့လာပါမည်။
+        </p>
+      </section>
+
+      <!-- SECTION 1.1.1: WATER -->
+      <article id="sec-water" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Section 1.1.1 • pp. 36–41</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Water: Polarity, Hydrogen Bonds &amp; 6 Key Properties</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 flex flex-col items-center bg-sky-50/60 rounded-2xl border border-sky-200/70 p-4">
+            <svg viewBox="0 0 280 200" class="w-full max-w-xs h-auto">
+              <!-- Molecule 1 -->
+              <line x1="115" y1="88" x2="75" y2="120" stroke="#334155" stroke-width="4" />
+              <line x1="115" y1="88" x2="155" y2="120" stroke="#334155" stroke-width="4" />
+              <circle cx="115" cy="85" r="24" fill="#ef4444" />
+              <text x="115" y="89" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">O (δ-)</text>
+              <circle cx="72" cy="123" r="15" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+              <text x="72" y="127" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">H δ+</text>
+              <circle cx="158" cy="123" r="15" fill="#e2e8f0" stroke="#475569" stroke-width="2" />
+              <text x="158" y="127" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">H δ+</text>
+
+              <!-- Hydrogen bond -->
+              <line x1="173" y1="123" x2="215" y2="123" stroke="#0284c7" stroke-width="3" stroke-dasharray="5,4" />
+              <text x="194" y="112" text-anchor="middle" font-size="9" font-weight="700" fill="#0369a1">H-bond</text>
+
+              <!-- Molecule 2 partial -->
+              <circle cx="235" cy="123" r="20" fill="#ef4444" />
+              <text x="235" y="127" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">O (δ-)</text>
+            </svg>
+            <p class="text-[11px] text-slate-600 text-center mt-2">
+              Oxygen သည် Electronegativity မြင့်သဖြင့် <strong>δ−</strong> ဖြစ်ပြီး Hydrogen များသည် <strong>δ+</strong> ဖြစ်ကာ Hydrogen bond ဖြင့် ချိတ်ဆက်သည်။
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Click a Property to Inspect</p>
+            <div class="flex flex-wrap gap-1.5" id="waterPropsBtns">
+              <button type="button" data-wp="0" class="wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white">1. Specific Heat Capacity</button>
+              <button type="button" data-wp="1" class="wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">2. Latent Heat</button>
+              <button type="button" data-wp="2" class="wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">3. Universal Solvent</button>
+              <button type="button" data-wp="3" class="wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">4. Cohesion &amp; Tension</button>
+              <button type="button" data-wp="4" class="wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">5. Adhesion</button>
+              <button type="button" data-wp="5" class="wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">6. Density at 4°C</button>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <h4 id="wpTitle" class="text-sm font-bold text-sky-900 mb-1">High Specific Heat Capacity (အပူစုပ်ယူနိုင်စွမ်း မြင့်မားခြင်း)</h4>
+              <p id="wpDesc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Hydrogen bonds များကို ချိုးဖျက်ရန် အပူစွမ်းအင်များစွာ လိုအပ်သဖြင့် ရေ၏အပူချိန် ရုတ်တရက် မပြောင်းလဲပေ။ ထို့ကြောင့် သက်ရှိဆဲလ်များနှင့် ရေနေသတ္တဝါများအတွက် တည်ငြိမ်သော အပူချိန်ကို ထိန်းသိမ်းပေးသည်။
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 1.1.2: CARBOHYDRATES -->
+      <article id="sec-carbs" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Section 1.1.2 • pp. 42–49</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Carbohydrates: Mono-, Di- &amp; Polysaccharides</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <h4 class="font-bold text-amber-950 mb-1">Monosaccharides (Simple Sugars)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Triose (C₃):</strong> Glyceraldehyde<br/>
+              • <strong>Pentose (C₅):</strong> Ribose, Deoxyribose<br/>
+              • <strong>Hexose (C₆H₁₂O₆):</strong> Glucose, Fructose, Galactose (အဓိက စွမ်းအင်အရင်းအမြစ်)
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <h4 class="font-bold text-emerald-950 mb-1">Disaccharides (C₁₂H₂₂O₁₁)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Condensation ဖြင့် ရေ (H₂O) ထွက်၍ Glycosidic bond ဖွဲ့သည် —<br/>
+              • <strong>Maltose:</strong> Glu + Glu<br/>
+              • <strong>Sucrose:</strong> Glu + Fru<br/>
+              • <strong>Lactose:</strong> Glu + Gal<br/>
+              <span class="text-[11px] text-amber-700">(Note: p.45 Fig 2.4 တွင် C₁₂H₂₂O₅ ဟု ပုံနှိပ်မှားထားသည်)</span>
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+            <h4 class="font-bold text-sky-950 mb-1">Polysaccharides (Polymers)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Starch:</strong> Amylose (20%) + Amylopectin (80%) — အပင်စွမ်းအင်သိုလှောင်မှု<br/>
+              • <strong>Glycogen:</strong> အကိုင်းအခက်များ — သတ္တဝါအသည်း/ကြွက်သား<br/>
+              • <strong>Cellulose &amp; Chitin:</strong> အပင်ဆဲလ်နံရံ နှင့် အင်းဆက်အခွံမာ
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 1.1.3-4: LIPIDS & PROTEINS -->
+      <article id="sec-lipids-proteins" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Section 1.1.3–1.1.4 • pp. 50–59</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Lipids &amp; Proteins (4 Structural Levels)</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <h4 class="font-bold text-slate-900">1.1.3 Lipids (Triglycerides)</h4>
+            <p class="text-slate-700 text-xs leading-relaxed">
+              <strong>Glycerol (1) + Fatty acids (3)</strong> တို့ Ester bond ဖြင့် ပေါင်းစပ်ဖွဲ့စည်းသည်။ <strong>Saturated fats</strong> (C–C single bond, အခန်းအပူချိန်တွင် အခဲ) နှင့် <strong>Unsaturated fats</strong> (C=C double bond ပါဝင်, အရည်) ဟူ၍ ရှိသည်။ အဓိကလုပ်ငန်း (၃) ခုမှာ <strong>Energy storage, Heat insulation, Buoyancy</strong> တို့ဖြစ်သည်။
+            </p>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-2">
+            <h4 class="font-bold text-slate-900">1.1.4 Proteins &amp; Denaturation</h4>
+            <p class="text-slate-700 text-xs leading-relaxed">
+              Amino acids များ <strong>Peptide bond</strong> ဖြင့် ဆက်သွယ်ထားသည်။ အပူချိန်မြင့်ခြင်း သို့မဟုတ် pH ပြောင်းလဲခြင်းကြောင့် 3D ပုံသဏ္ဌာန် ပျက်စီးသွားခြင်းကို <strong>Denaturation</strong> ဟုခေါ်သည်။
+            </p>
+            <div class="grid grid-cols-2 gap-1.5 pt-1 text-[11px] font-semibold">
+              <div class="p-2 rounded-lg bg-white border border-slate-200">1° Primary: Amino acid sequence</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200">2° Secondary: α-helix / β-sheet</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200">3° Tertiary: 3D folding (H/S-S bonds)</div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200">4° Quaternary: Multi-polypeptide (Hb)</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 1.1.5-6: ENZYMES & 3D DNA -->
+      <article id="sec-enzymes-dna" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Section 1.1.5–1.1.6 • pp. 60–70</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Enzymes, Vitamins &amp; 3D DNA / RNA Helix</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-semibold">Interactive 3D Helix</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          <strong>Enzymes</strong> များသည် Activation energy ကို လျှော့ချပေးသော ဇီဝဓာတ်ကူပစ္စည်းများဖြစ်ပြီး <strong>Lock &amp; Key model</strong> အတိုင်း Substrate နှင့် ပေါင်းစပ်သည်။ <strong>Nucleic Acids (DNA &amp; RNA)</strong> ကို Nucleotides (Pentose sugar + Phosphate + Nitrogenous base) များဖြင့် ဖွဲ့စည်းထားသည်။ Purines (A, G — 2 rings) သည် Pyrimidines (T, C, U — 1 ring) နှင့် တွဲဖက်သည်။
+        </p>
+
+        <!-- 3D DNA / RNA Viewer -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="dna3d" class="three-container">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Nucleic Acid Helix • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <h4 class="text-sm font-bold text-slate-900">DNA vs. RNA 3D Switcher</h4>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="modeDnaBtn" type="button" class="py-2 rounded-xl bg-sky-600 text-white text-xs font-bold transition">DNA (Double Helix)</button>
+                <button id="modeRnaBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold transition">RNA (Single Strand)</button>
+              </div>
+              <div id="nucleicInfo" class="bg-white rounded-xl border border-slate-200 p-3.5 text-xs space-y-1.5 text-slate-700">
+                <p><strong>Sugar:</strong> Deoxyribose</p>
+                <p><strong>Bases:</strong> Adenine (A) = Thymine (T), Guanine (G) ≡ Cytosine (C)</p>
+                <p><strong>Structure:</strong> Antiparallel double-stranded helix (မျိုးရိုးဗီဇ သတင်းအချက်အလက် သိမ်းဆည်း)</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800">A (Adenine)</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">T / U</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">G (Guanine)</span>
+                <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800">C (Cytosine)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 1.2: 3D MEMBRANE & OSMOSIS SIMULATOR -->
+      <article id="sec-membrane" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Section 1.2 • pp. 70–89</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">3D Phospholipid Bilayer &amp; Osmosis / Transport</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-semibold">Interactive 3D Membrane</span>
+        </div>
+
+        <!-- 3D Membrane Viewer -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="membrane3d" class="three-container">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Fluid Mosaic Bilayer • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+            <h4 class="text-sm font-bold text-slate-900">Fluid Mosaic Model Components</h4>
+            <div class="space-y-2 text-slate-700">
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                <strong class="text-sky-800">Phospholipid Bilayer:</strong> Hydrophilic heads (ရေကြိုက်) သည် အပြင်ဘက် မျက်နှာမူပြီး Hydrophobic tails (ရေကြောက်) သည် အတွင်းဘက်တွင် ရှိသည်။
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                <strong class="text-amber-700">Channel &amp; Carrier Proteins:</strong> Facilitated diffusion နှင့် Active transport (ATP သုံး) တို့အတွက် ဖြတ်သန်းလမ်းကြောင်း ပေးသည်။
+              </div>
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                <strong class="text-emerald-700">Bulk Transport:</strong> Endocytosis (Phagocytosis / Pinocytosis) နှင့် Exocytosis တို့ဖြင့် ကြီးမားသော ပစ္စည်းများကို Vesicles ဖြင့် သယ်ယူသည်။
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Osmosis & Tonicity Simulator -->
+        <div class="rounded-2xl border border-sky-200 bg-sky-50/50 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Interactive Osmosis &amp; Tonicity Simulator</h4>
+              <p class="text-xs text-slate-500">ပြင်ပပျော်ရည် ပြင်းအား (Tonicity) ကို ရွေးချယ်၍ Animal Cell (RBC) နှင့် Plant Cell ပြောင်းလဲပုံကို ကြည့်ပါ</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-tonicity="hypo" class="tonicity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">Hypotonic</button>
+              <button type="button" data-tonicity="iso" class="tonicity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white">Isotonic</button>
+              <button type="button" data-tonicity="hyper" class="tonicity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">Hypertonic</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4">
+              <div class="w-20 h-20 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 100 100" class="w-20 h-20">
+                  <circle id="rbcShape" cx="50" cy="50" r="28" fill="#f43f5e" stroke="#be123c" stroke-width="3" />
+                  <circle id="rbcInner" cx="50" cy="50" r="12" fill="#fda4af" opacity="0.7" />
+                </svg>
+              </div>
+              <div>
+                <h5 id="rbcTitle" class="text-xs font-bold text-slate-900">Animal Cell (RBC): Normal</h5>
+                <p id="rbcDesc" class="text-xs text-slate-600 mt-1">Water potential ညီမျှသဖြင့် ရေဝင်/ထွက်နှုန်း တူညီပြီး ပုံမှန်အရွယ်အစားအတိုင်း ရှိသည်။</p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4">
+              <div class="w-20 h-20 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 100 100" class="w-20 h-20">
+                  <rect x="14" y="14" width="72" height="72" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="4" />
+                  <rect id="plantMembrane" x="22" y="22" width="56" height="56" rx="8" fill="#86efac" stroke="#16a34a" stroke-width="2" />
+                  <rect id="plantVacuole" x="32" y="32" width="36" height="36" rx="6" fill="#bae6fd" />
+                </svg>
+              </div>
+              <div>
+                <h5 id="plantTitle" class="text-xs font-bold text-slate-900">Plant Cell: Flaccid (Normal)</h5>
+                <p id="plantDesc" class="text-xs text-slate-600 mt-1">Net water movement မရှိသဖြင့် ဆဲလ်သည် Flaccid အခြေအနေတွင် ရှိနေသည်။</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUICK CONCEPT CHECK -->
+      <article id="sec-quiz" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold text-sky-600 uppercase tracking-wider">Self-Check • Chapter 2</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-0.5">Quick Concept Check (အမြန်စစ်ဆေးမေးခွန်း)</h3>
+        </div>
+        <div id="quizContainer" class="space-y-4"></div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 Created by Cranberry • Grade 11 Biology (New Curriculum)</p>
+      <p>Chapter 2: Biological Molecules &amp; Cell Transport (pp. 36–97)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation buttons
+    document.getElementById("backIndexBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+    document.getElementById("prevChapterBtn").addEventListener("click", () => {
+      window.location.href = "chapter1.html";
+    });
+    document.getElementById("nextChapterBtn").addEventListener("click", () => {
+      window.location.href = "chapter3.html";
+    });
+
+    // Completion tracker synced with index.html
+    const STORAGE_KEY = "g11_bio_completed_chapters_v1";
+    function updateCompleteBtn() {
+      let done = false;
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        done = Array.isArray(arr) && arr.includes(2);
+      } catch (e) {}
+      const btn = document.getElementById("markCompleteBtn");
+      btn.textContent = done ? "✓ Completed" : "Mark Complete";
+      btn.className = done
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border border-sky-300 bg-sky-600 text-white transition"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border border-sky-200 bg-sky-50 text-sky-800 hover:bg-sky-100 transition";
+    }
+    document.getElementById("markCompleteBtn").addEventListener("click", () => {
+      try {
+        let arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(arr)) arr = [];
+        if (arr.includes(2)) arr = arr.filter((x) => x !== 2);
+        else arr.push(2);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch (e) {}
+      updateCompleteBtn();
+    });
+    updateCompleteBtn();
+
+    // Water Properties Explorer
+    const WATER_PROPS = [
+      {
+        title: "1. High Specific Heat Capacity (အပူစုပ်ယူနိုင်စွမ်း မြင့်မားခြင်း)",
+        desc: "Hydrogen bonds များကို ချိုးဖျက်ရန် အပူစွမ်းအင်များစွာ လိုအပ်သဖြင့် ရေ၏အပူချိန် ရုတ်တရက် မပြောင်းလဲပေ။ ထို့ကြောင့် သက်ရှိဆဲလ်များနှင့် ရေနေသတ္တဝါများအတွက် တည်ငြိမ်သော အပူချိန်ကို ထိန်းသိမ်းပေးသည်။"
+      },
+      {
+        title: "2. High Latent Heat of Vaporization (အငွေ့ပျံအပူ မြင့်မားခြင်း)",
+        desc: "ရေအနည်းငယ် အငွေ့ပျံရုံဖြင့် ခန္ဓာကိုယ်မှ အပူအများအပြားကို စုပ်ယူသွားသောကြောင့် ချွေးထွက်ခြင်း (Sweating) နှင့် အပင်ရေငွေ့ပျံခြင်း (Transpiration) တို့တွင် အအေးပေးစနစ်အဖြစ် အသုံးဝင်သည်။"
+      },
+      {
+        title: "3. Universal Solvent (အကောင်းဆုံး ပျော်ဝင်ပစ္စည်း)",
+        desc: "Polar ဖြစ်သောကြောင့် Ions များနှင့် Polar molecules (သကြား၊ ဆား၊ အမိုင်နိုအက်ဆစ်) များကို ပျော်ဝင်စေပြီး သွေးနှင့် Xylem/Phloem အတွင်း သယ်ယူပို့ဆောင်ရေးကို ဖြစ်စေသည်။"
+      },
+      {
+        title: "4. Cohesion & Surface Tension (မော်လီကျူးချင်း ဆွဲအား)",
+        desc: "ရေမော်လီကျူးအချင်းချင်း Hydrogen bond ဖြင့် တွယ်ကပ်နေသဖြင့် Xylem ပြွန်အတွင်း ရေတန်းမပြတ်ဘဲ အပေါ်သို့ တက်နိုင်ပြီး ရေမျက်နှာပြင်တင်းအား ဖြစ်ပေါ်စေသည်။"
+      },
+      {
+        title: "5. Adhesion (အခြားမျက်နှာပြင်နှင့် ကပ်ငြိအား)",
+        desc: "ရေမော်လီကျူးများသည် Xylem ဆဲလ်နံရံကဲ့သို့ Polar မျက်နှာပြင်များနှင့် ကပ်ငြိနိုင်သဖြင့် Capillary action ဖြစ်ပေါ်စေသည်။"
+      },
+      {
+        title: "6. Highest Density at 4°C (ရေခဲပေါ်နိုင်ခြင်း)",
+        desc: "ရေသည် 4°C တွင် သိပ်သည်းဆ အမြင့်ဆုံးဖြစ်ပြီး 0°C တွင် ရေခဲဖြစ်လာသောအခါ ပိုပေါ့၍ ရေပေါ်ပေါ်သည်။ ထို့ကြောင့် ရေခဲအလွှာအောက်ရှိ ရေနေသတ္တဝါများ အသက်ရှင်နိုင်သည်။"
+      }
+    ];
+    document.getElementById("waterPropsBtns").addEventListener("click", (e) => {
+      const btn = e.target.closest(".wp-btn");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-wp"));
+      document.querySelectorAll(".wp-btn").forEach((b) => {
+        b.className = b === btn
+          ? "wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 text-white"
+          : "wp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700";
+      });
+      document.getElementById("wpTitle").textContent = WATER_PROPS[idx].title;
+      document.getElementById("wpDesc").textContent = WATER_PROPS[idx].desc;
+    });
+
+    // Osmosis & Tonicity Simulator
+    const TONICITY_STATES = {
+      hypo: {
+        rbcR: 38,
+        rbcTitle: "Animal Cell (RBC): Swollen / Lysis (ကွဲထွက်နိုင်)",
+        rbcDesc: "ပြင်ပ Water potential ပိုမြင့်သဖြင့် ရေများ ဆဲလ်ထဲဝင်ကာ ဖောင်းပွပြီး ဆဲလ်နံရံမရှိ၍ ကွဲထွက် (Haemolysis) နိုင်သည်။",
+        pm: { x: 18, y: 18, w: 64, h: 64 },
+        pv: { x: 24, y: 24, w: 52, h: 52 },
+        plantTitle: "Plant Cell: Turgid (တင်းမာနေ)",
+        plantDesc: "ရေများ Vacuole ထဲဝင်သော်လည်း ခိုင်မာသော Cell wall က ခုခံထားသဖြင့် မကွဲဘဲ တင်းမာ (Turgid) နေသည်။"
+      },
+      iso: {
+        rbcR: 28,
+        rbcTitle: "Animal Cell (RBC): Normal",
+        rbcDesc: "Water potential ညီမျှသဖြင့် ရေဝင်/ထွက်နှုန်း တူညီပြီး ပုံမှန်အရွယ်အစားအတိုင်း ရှိသည်။",
+        pm: { x: 22, y: 22, w: 56, h: 56 },
+        pv: { x: 32, y: 32, w: 36, h: 36 },
+        plantTitle: "Plant Cell: Flaccid (Normal)",
+        plantDesc: "Net water movement မရှိသဖြင့် ဆဲလ်သည် Flaccid အခြေအနေတွင် ရှိနေသည်။"
+      },
+      hyper: {
+        rbcR: 18,
+        rbcTitle: "Animal Cell (RBC): Crenated (ကျုံ့ဝင်)",
+        rbcDesc: "ပြင်ပ Water potential ပိုနိမ့်သဖြင့် ဆဲလ်အတွင်းမှ ရေများအပြင်ထွက်ကာ ရှုံ့တွ (Crenation) သွားသည်။",
+        pm: { x: 30, y: 30, w: 40, h: 40 },
+        pv: { x: 38, y: 38, w: 24, h: 24 },
+        plantTitle: "Plant Cell: Plasmolyzed (အမြှေးပါးကွာ)",
+        plantDesc: "ရေများထွက်သွားသဖြင့် Cell membrane သည် Cell wall မှ ကွာကျ (Plasmolysis) သွားသည်။"
+      }
+    };
+    document.querySelectorAll(".tonicity-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-tonicity");
+        const st = TONICITY_STATES[key];
+        document.querySelectorAll(".tonicity-btn").forEach((b) => {
+          b.className = b === btn
+            ? "tonicity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white"
+            : "tonicity-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700";
+        });
+        document.getElementById("rbcShape").setAttribute("r", st.rbcR);
+        document.getElementById("rbcInner").setAttribute("r", Math.max(6, st.rbcR - 14));
+        document.getElementById("rbcTitle").textContent = st.rbcTitle;
+        document.getElementById("rbcDesc").textContent = st.rbcDesc;
+
+        const pm = document.getElementById("plantMembrane");
+        pm.setAttribute("x", st.pm.x); pm.setAttribute("y", st.pm.y);
+        pm.setAttribute("width", st.pm.w); pm.setAttribute("height", st.pm.h);
+
+        const pv = document.getElementById("plantVacuole");
+        pv.setAttribute("x", st.pv.x); pv.setAttribute("y", st.pv.y);
+        pv.setAttribute("width", st.pv.w); pv.setAttribute("height", st.pv.h);
+
+        document.getElementById("plantTitle").textContent = st.plantTitle;
+        document.getElementById("plantDesc").textContent = st.plantDesc;
+      });
+    });
+
+    // Quick Quiz
+    const QUIZ = [
+      {
+        q: "1. Which polysaccharide is made of β-glucose and forms plant cell walls?",
+        opts: ["Starch", "Glycogen", "Cellulose", "Amylose"],
+        ans: 2
+      },
+      {
+        q: "2. Which nitrogenous base is found in RNA but NOT in DNA?",
+        opts: ["Adenine", "Uracil", "Thymine", "Cytosine"],
+        ans: 1
+      },
+      {
+        q: "3. Which transport process requires ATP and is inhibited by cyanide?",
+        opts: ["Simple Diffusion", "Osmosis", "Facilitated Diffusion", "Active Transport"],
+        ans: 3
+      }
+    ];
+    const quizBox = document.getElementById("quizContainer");
+    quizBox.innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+        <p class="text-xs sm:text-sm font-bold text-slate-900 mb-2.5">${item.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-sky-400 transition">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+    quizBox.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn) return;
+      const qi = Number(btn.getAttribute("data-q"));
+      const oi = Number(btn.getAttribute("data-o"));
+      quizBox.querySelectorAll(`[data-q="${qi}"]`).forEach((s, idx) => {
+        if (idx === QUIZ[qi].ans) {
+          s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-500 text-xs font-bold text-emerald-900";
+        } else if (idx === oi) {
+          s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-rose-100 border border-rose-400 text-xs font-semibold text-rose-900";
+        } else {
+          s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-400";
+        }
+      });
+    });
+
+    // 3D DNA / RNA Helix
+    function init3DDNA() {
+      const container = document.getElementById("dna3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 7.5);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(5, 6, 6);
+      scene.add(dLight);
+
+      const helixGroup = new THREE.Group();
+      scene.add(helixGroup);
+
+      const strand2Meshes = [];
+      const baseColors = [0xf43f5e, 0xf59e0b, 0x10b981, 0x38bdf8];
+      const backMat1 = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.4 });
+      const backMat2 = new THREE.MeshStandardMaterial({ color: 0x818cf8, metalness: 0.3, roughness: 0.4 });
+
+      const steps = 16;
+      const radius = 1.05;
+      for (let i = 0; i < steps; i++) {
+        const y = (i - steps / 2) * 0.32;
+        const angle = i * 0.45;
+        const x1 = Math.cos(angle) * radius;
+        const z1 = Math.sin(angle) * radius;
+        const x2 = Math.cos(angle + Math.PI) * radius;
+        const z2 = Math.sin(angle + Math.PI) * radius;
+
+        const node1 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 14), backMat1);
+        node1.position.set(x1, y, z1);
+        helixGroup.add(node1);
+
+        const node2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 14), backMat2);
+        node2.position.set(x2, y, z2);
+        helixGroup.add(node2);
+        strand2Meshes.push(node2);
+
+        // Base pair halves
+        const c1 = baseColors[i % 4];
+        const c2 = baseColors[(i + 1) % 4];
+        const rung1 = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.055, 0.055, radius, 10),
+          new THREE.MeshStandardMaterial({ color: c1 })
+        );
+        rung1.position.set(x1 * 0.5, y, z1 * 0.5);
+        rung1.rotation.z = Math.PI / 2;
+        rung1.rotation.y = -angle;
+        helixGroup.add(rung1);
+
+        const rung2 = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.055, 0.055, radius, 10),
+          new THREE.MeshStandardMaterial({ color: c2 })
+        );
+        rung2.position.set(x2 * 0.5, y, z2 * 0.5);
+        rung2.rotation.z = Math.PI / 2;
+        rung2.rotation.y = -angle;
+        helixGroup.add(rung2);
+        strand2Meshes.push(rung2);
+      }
+
+      document.getElementById("modeDnaBtn").addEventListener("click", () => {
+        strand2Meshes.forEach((m) => { m.visible = true; });
+        document.getElementById("modeDnaBtn").className = "py-2 rounded-xl bg-sky-600 text-white text-xs font-bold transition";
+        document.getElementById("modeRnaBtn").className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold transition";
+        document.getElementById("nucleicInfo").innerHTML = `
+          <p><strong>Sugar:</strong> Deoxyribose</p>
+          <p><strong>Bases:</strong> Adenine (A) = Thymine (T), Guanine (G) ≡ Cytosine (C)</p>
+          <p><strong>Structure:</strong> Antiparallel double-stranded helix (မျိုးရိုးဗီဇ သတင်းအချက်အလက် သိမ်းဆည်း)</p>
+        `;
+      });
+
+      document.getElementById("modeRnaBtn").addEventListener("click", () => {
+        strand2Meshes.forEach((m) => { m.visible = false; });
+        document.getElementById("modeRnaBtn").className = "py-2 rounded-xl bg-sky-600 text-white text-xs font-bold transition";
+        document.getElementById("modeDnaBtn").className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold transition";
+        document.getElementById("nucleicInfo").innerHTML = `
+          <p><strong>Sugar:</strong> Ribose</p>
+          <p><strong>Bases:</strong> Adenine (A), Uracil (U), Guanine (G), Cytosine (C)</p>
+          <p><strong>Structure:</strong> Single-stranded polynucleotide (mRNA, tRNA, rRNA ပရိုတင်းတည်ဆောက်မှုတွင် ပါဝင်)</p>
+        `;
+      });
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        helixGroup.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!dragging) helixGroup.rotation.y += 0.008;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    // 3D Phospholipid Bilayer
+    function init3DMembrane() {
+      const container = document.getElementById("membrane3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(3.2, 2.2, 5.5);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(4, 6, 5);
+      scene.add(dLight);
+
+      const memGroup = new THREE.Group();
+      scene.add(memGroup);
+
+      const headMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 });
+      const tailMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.5 });
+
+      for (let gx = -3; gx <= 3; gx++) {
+        for (let gz = -1; gz <= 1; gz++) {
+          if (gx === 0 && gz === 0) continue; // Space for channel protein
+          const x = gx * 0.55;
+          const z = gz * 0.55;
+
+          // Top leaflet
+          const hTop = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), headMat);
+          hTop.position.set(x, 0.85, z);
+          const tTop = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.65, 8), tailMat);
+          tTop.position.set(x, 0.42, z);
+
+          // Bottom leaflet
+          const hBot = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 12), headMat);
+          hBot.position.set(x, -0.85, z);
+          const tBot = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.65, 8), tailMat);
+          tBot.position.set(x, -0.42, z);
+
+          memGroup.add(hTop, tTop, hBot, tBot);
+        }
+      }
+
+      // Channel Protein in center
+      const proteinMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, transparent: true, opacity: 0.78 });
+      const channel = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 2.0, 20, 1, true), proteinMat);
+      memGroup.add(channel);
+
+      // Moving transported ions
+      const ionMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.5 });
+      const ions = [];
+      for (let i = 0; i < 4; i++) {
+        const ion = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), ionMat);
+        ion.position.set(0, -1.6 + i * 0.9, 0);
+        memGroup.add(ion);
+        ions.push(ion);
+      }
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        memGroup.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        ions.forEach((ion) => {
+          ion.position.y += 0.02;
+          if (ion.position.y > 1.6) ion.position.y = -1.6;
+        });
+        if (!dragging) memGroup.rotation.y += 0.004;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      init3DDNA();
+      init3DMembrane();
+    });
+  </script>
+</body>
+</html>
