@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 4: Life Sustaining Systems — Grade 11 Biology</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .article-prose p {
+      line-height: 1.8;
+    }
+    .three-container {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #164e63 0%, #0f172a 100%);
+      cursor: grab;
+    }
+    .three-container:active {
+      cursor: grabbing;
+    }
+    .toc-link.active {
+      background-color: #ecfeff;
+      color: #155e75;
+      border-left-color: #0891b2;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="backIndexBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Index</span>
+        </button>
+        <button id="prevChapterBtn" type="button" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition shrink-0">
+          ← Ch 3
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-cyan-100 text-cyan-800 shrink-0">Chapter 4</span>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Life Sustaining Systems</h1>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate">သက်ရှိထိန်းသိမ်းရေး စနစ်များ • Pages 129–171</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="markCompleteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-cyan-200 bg-cyan-50 text-cyan-800 hover:bg-cyan-100 transition">
+          Mark Complete
+        </button>
+        <button id="nextChapterBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-cyan-600 text-white text-xs font-semibold transition">
+          <span>Ch 5</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Sidebar Table of Contents -->
+    <aside class="lg:col-span-3">
+      <div class="lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Chapter 4 Contents</h2>
+        <nav class="space-y-1 text-xs">
+          <a href="#sec-breathing" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">4.1 Breathing &amp; Ventilation</a>
+          <a href="#sec-gases" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">4.2 3D Alveoli &amp; Gas Exchange</a>
+          <a href="#sec-homeostasis" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">4.3.1–2 Homeostasis &amp; 3D Nephron</a>
+          <a href="#sec-feedback" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">4.3.3 Feedback Mechanisms</a>
+          <a href="#sec-quiz" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">Quick Concept Check</a>
+        </nav>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 px-2">
+          <p class="text-[11px] font-semibold text-slate-500 mb-1">Interactive Modules</p>
+          <ul class="text-[11px] text-slate-600 space-y-1">
+            <li>• Breathing Mechanics Simulator</li>
+            <li>• 3D Alveoli &amp; Capillary</li>
+            <li>• 3D Kidney Nephron (4 Steps)</li>
+            <li>• Negative vs. Positive Feedback</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Article Content -->
+    <main class="lg:col-span-9 space-y-10 article-prose">
+      <!-- Intro Banner -->
+      <section class="rounded-3xl bg-gradient-to-br from-cyan-600 via-teal-700 to-slate-900 text-white p-6 sm:p-8 shadow-md">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-cyan-100 text-xs font-semibold mb-3">
+          <span>Chapter 4 • Pages 129–171 (43 Pages) • Conceptual Study Article</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Life Sustaining Systems</h2>
+        <p class="text-sm sm:text-base text-cyan-50/90 leading-relaxed max-w-3xl">
+          ရေနေနှင့် ကုန်းနေသတ္တဝါများ၏ အသက်ရှူစနစ်များ၊ အဆုတ် Alveoli မှ ဓာတ်ငွေ့ဖလှယ်ပုံ၊ အပင်နှင့် သတ္တဝါများ၏ ခန္ဓာကိုယ်တွင်း မျှခြေထိန်းသိမ်းခြင်း (Homeostasis)၊ ကျောက်ကပ် Nephrons နှင့် Feedback စနစ်များကို 3D မော်ဒယ်များဖြင့် လေ့လာပါမည်။
+        </p>
+      </section>
+
+      <!-- SECTION 4.1: BREATHING & VENTILATION -->
+      <article id="sec-breathing" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-cyan-700 uppercase tracking-wider">Section 4.1 • pp. 129–137</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Mechanisms of Breathing &amp; Human Ventilation</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-cyan-50/60 border border-cyan-200">
+            <h4 class="font-bold text-cyan-950 mb-1">4.1.1 Aquatic vs. 4.1.2 Terrestrial</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Fish Gills (Counter-current flow):</strong> ရေနှင့် သွေးသည် ဆန့်ကျင်ဘက် ဦးတည်ရာသို့ စီးဆင်းသဖြင့် O₂ ကူးပြောင်းမှု အမြင့်ဆုံးဖြစ်သည်။<br/>
+              • <strong>Terrestrial:</strong> Mammals/Birds (Lungs), Insects (Tracheae &amp; Spiracles), Spiders (Book lungs), Earthworms (Moist skin)။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-1">Human Respiratory Pathway (Table 4.1)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Nasal cavity → Pharynx → Larynx → Trachea (C-shaped cartilage rings) → Bronchi → Bronchioles → <strong>Alveoli</strong>။ Diaphragm နှင့် Intercostal muscles တို့က လေဝင်/ထွက်ကို ထိန်းချုပ်သည်။
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Breathing Simulator -->
+        <div class="rounded-2xl border border-cyan-200 bg-cyan-50/50 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Diagram 1: Human Ventilation Simulator (Table 4.2)</h4>
+              <p class="text-xs text-slate-500">အသက်ရှူသွင်းခြင်း (Inhalation) နှင့် အသက်ရှူထုတ်ခြင်း (Exhalation) ကို နှိပ်၍ နှိုင်းယှဉ်ပါ</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="inhaleBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white transition">Inhalation (ရှူသွင်း)</button>
+              <button id="exhaleBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition">Exhalation (ရှူထုတ်)</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="md:col-span-5 flex justify-center">
+              <svg viewBox="0 0 220 200" class="w-48 h-auto">
+                <!-- Trachea -->
+                <rect x="102" y="12" width="16" height="45" rx="4" fill="#94a3b8" />
+                <!-- Lungs -->
+                <ellipse id="lungL" cx="78" cy="100" rx="34" ry="48" fill="#fda4af" stroke="#e11d48" stroke-width="2.5" />
+                <ellipse id="lungR" cx="142" cy="100" rx="34" ry="48" fill="#fda4af" stroke="#e11d48" stroke-width="2.5" />
+                <!-- Diaphragm -->
+                <path id="diaphragmPath" d="M 30 165 Q 110 162 190 165" fill="none" stroke="#0891b2" stroke-width="6" stroke-linecap="round" />
+                <text id="airFlowLabel" x="110" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="#0e7490">Air rushes IN (Volume ↑, Pressure ↓)</text>
+              </svg>
+            </div>
+            <div class="md:col-span-7 text-xs space-y-2 text-slate-700" id="ventilationDesc">
+              <p><strong>1. External Intercostal Muscles:</strong> Contract (ကျုံ့) → Ribs move UP &amp; OUT</p>
+              <p><strong>2. Diaphragm:</strong> Contracts &amp; Flattens (ပြားသွား)</p>
+              <p><strong>3. Thoracic Volume &amp; Pressure:</strong> Volume ↑ (ကျယ်လာ) → Pressure ↓ (လေထုဖိအားနည်းသွားသဖြင့် လေဝင်လာ)</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 4.2: 3D ALVEOLI & GAS EXCHANGE -->
+      <article id="sec-gases" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-cyan-700 uppercase tracking-wider">Section 4.2 • pp. 137–146</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">3D Alveoli &amp; Exchange / Transport of Gases</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 font-semibold">Interactive 3D Alveoli</span>
+        </div>
+
+        <p class="text-sm text-slate-700">
+          အပင်များတွင် <strong>Stomata</strong> (Guard cells များ၏ Turgidity ဖြင့် အဖွင့်အပိတ်လုပ်) နှင့် <strong>Lenticels</strong> တို့မှ ဓာတ်ငွေ့ဖလှယ်သည်။ လူသားအဆုတ်တွင် <strong>Alveoli သန်း ၇၀၀</strong> ခန့်ပါဝင်ပြီး စုစုပေါင်း မျက်နှာပြင်ဧရိယာ <strong>60 m²</strong> နှင့် နံရံအထူ <strong>&lt; 1/1000 mm</strong> သာရှိသဖြင့် O₂ နှင့် CO₂ Diffusion အလွန်မြန်ဆန်သည်။
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="alveoli3d" class="three-container">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Alveoli &amp; Capillary Gas Exchange • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+            <h4 class="text-sm font-bold text-slate-900">Gas Transport in Blood (4.2.2)</h4>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-rose-700">Oxygen Transport:</strong><br/>
+              Haemoglobin (Hb) + 4O₂ ⇌ Oxyhaemoglobin (HbO₈) — RBC အတွင်း သယ်ယူသည်။
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <strong class="text-sky-700">CO₂ Transport:</strong><br/>
+              အဓိကအားဖြင့် Plasma ထဲတွင် Bicarbonate ions (<strong>HCO₃⁻</strong>) အဖြစ် သယ်ယူပြီး အချို့မှာ Carbaminohaemoglobin အဖြစ် သယ်ယူသည်။
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 4.3.1-2: HOMEOSTASIS & 3D NEPHRON -->
+      <article id="sec-homeostasis" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-cyan-700 uppercase tracking-wider">Section 4.3.1–4.3.2 • pp. 146–161</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Homeostasis &amp; 3D Kidney Nephron</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200 font-semibold">Interactive 3D Nephron</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <h4 class="font-bold text-emerald-950 mb-1">Plants Homeostasis</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Transpiration:</strong> 85–90% Stomata မှ ရေငွေ့ပျံ။<br/>
+              • <strong>Guttation:</strong> Hydathodes မှ ရေစက်ထွက်။<br/>
+              • <strong>Thermoregulation:</strong> <em>Nelumbo nucifera</em> (ပဒုမ္မာကြာ — p.149 တွင် mucifera ဟု စာလုံးပေါင်းမှားထား)။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+            <h4 class="font-bold text-rose-950 mb-1">Thermoregulation</h4>
+            <p class="text-slate-700 leading-relaxed">
+              <strong>Hypothalamus</strong> က ထိန်းချုပ်သည်။ ပူလွန်းလျှင် Vasodilation + Sweating၊ အေးလွန်းလျှင် Vasoconstriction + Shivering ဖြစ်ပေါ်သည်။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <h4 class="font-bold text-amber-950 mb-1">Glucoregulation</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Pancreas (Islets of Langerhans) မှ <strong>Insulin</strong> (သွေးတွင်းသကြား လျှော့ချ → Glycogen) နှင့် <strong>Glucagon</strong> (သွေးတွင်းသကြား မြှင့်တင်) တို့က ထိန်းညှိသည်။
+            </p>
+          </div>
+        </div>
+
+        <!-- 3D Kidney Nephron -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="nephron3d" class="three-container">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Kidney Nephron (~1M per kidney) • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">Osmoregulation: 4 Nephron Steps</h4>
+            <div class="flex flex-wrap gap-1.5" id="nephronBtns">
+              <button type="button" data-ns="0" class="ns-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white">1. Ultrafiltration</button>
+              <button type="button" data-ns="1" class="ns-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">2. Reabsorption</button>
+              <button type="button" data-ns="2" class="ns-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">3. Loop of Henle</button>
+              <button type="button" data-ns="3" class="ns-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">4. Excretion</button>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 text-xs">
+              <h5 id="nsTitle" class="font-bold text-cyan-900 mb-1">1. Ultrafiltration (Glomerulus &amp; Bowman's Capsule)</h5>
+              <p id="nsDesc" class="text-slate-600 leading-relaxed">
+                သွေးဖိအားမြင့်မားမှုကြောင့် ရေ၊ Glucose၊ Amino acids၊ ဆားနှင့် Urea တို့သည် Bowman's capsule ထဲသို့ စစ်ထုတ်ခံရသည်။ Blood cells နှင့် Plasma proteins များ ကျန်ရစ်သည်။
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 4.3.3: FEEDBACK MECHANISMS -->
+      <article id="sec-feedback" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-cyan-700 uppercase tracking-wider">Section 4.3.3 • pp. 162–164</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Negative vs. Positive Feedback Mechanisms</h3>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="negFbBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-600 text-white">Negative Feedback</button>
+            <button id="posFbBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700">Positive Feedback</button>
+          </div>
+        </div>
+
+        <div id="feedbackCard" class="p-5 rounded-2xl border border-cyan-200 bg-cyan-50/50 text-xs sm:text-sm space-y-2">
+          <h4 class="font-bold text-cyan-950">Negative Feedback (တည်ငြိမ်မှုကို ပြန်လည်ထိန်းညှိခြင်း)</h4>
+          <p class="text-slate-700 leading-relaxed">
+            ပြောင်းလဲမှုတစ်ခု ဖြစ်ပေါ်သောအခါ မူလပုံမှန်အခြေအနေသို့ ပြန်လည်ရောက်ရှိအောင် ဆန့်ကျင်ဘက်တုံ့ပြန်သည့် စနစ်ဖြစ်သည်။ ဥပမာ — <strong>ADH (Antidiuretic Hormone)</strong> ဖြင့် ခန္ဓာကိုယ်တွင်း ရေပမာဏ ထိန်းညှိခြင်း နှင့် သွေးတွင်းသကြားဓာတ် ထိန်းညှိခြင်း။
+          </p>
+        </div>
+      </article>
+
+      <!-- QUICK CONCEPT CHECK -->
+      <article id="sec-quiz" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold text-cyan-700 uppercase tracking-wider">Self-Check • Chapter 4</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-0.5">Quick Concept Check (အမြန်စစ်ဆေးမေးခွန်း)</h3>
+        </div>
+        <div id="quizContainer" class="space-y-4"></div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 Created by Cranberry • Grade 11 Biology (New Curriculum)</p>
+      <p>Chapter 4: Life Sustaining Systems (pp. 129–171)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation
+    document.getElementById("backIndexBtn").addEventListener("click", () => { window.location.href = "index.html"; });
+    document.getElementById("prevChapterBtn").addEventListener("click", () => { window.location.href = "chapter3.html"; });
+    document.getElementById("nextChapterBtn").addEventListener("click", () => { window.location.href = "chapter5.html"; });
+
+    // Completion tracker
+    const STORAGE_KEY = "g11_bio_completed_chapters_v1";
+    function updateCompleteBtn() {
+      let done = false;
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        done = Array.isArray(arr) && arr.includes(4);
+      } catch (e) {}
+      const btn = document.getElementById("markCompleteBtn");
+      btn.textContent = done ? "✓ Completed" : "Mark Complete";
+      btn.className = done
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border border-cyan-300 bg-cyan-600 text-white transition"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border border-cyan-200 bg-cyan-50 text-cyan-800 hover:bg-cyan-100 transition";
+    }
+    document.getElementById("markCompleteBtn").addEventListener("click", () => {
+      try {
+        let arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(arr)) arr = [];
+        if (arr.includes(4)) arr = arr.filter((x) => x !== 4);
+        else arr.push(4);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch (e) {}
+      updateCompleteBtn();
+    });
+    updateCompleteBtn();
+
+    // Ventilation Simulator
+    document.getElementById("inhaleBtn").addEventListener("click", () => {
+      document.getElementById("inhaleBtn").className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white transition";
+      document.getElementById("exhaleBtn").className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition";
+      document.getElementById("lungL").setAttribute("rx", "34");
+      document.getElementById("lungR").setAttribute("rx", "34");
+      document.getElementById("diaphragmPath").setAttribute("d", "M 30 165 Q 110 162 190 165");
+      document.getElementById("airFlowLabel").textContent = "Air rushes IN (Volume ↑, Pressure ↓)";
+      document.getElementById("ventilationDesc").innerHTML = `
+        <p><strong>1. External Intercostal Muscles:</strong> Contract (ကျုံ့) → Ribs move UP &amp; OUT</p>
+        <p><strong>2. Diaphragm:</strong> Contracts &amp; Flattens (ပြားသွား)</p>
+        <p><strong>3. Thoracic Volume &amp; Pressure:</strong> Volume ↑ (ကျယ်လာ) → Pressure ↓ (လေထုဖိအားနည်းသွားသဖြင့် လေဝင်လာ)</p>
+      `;
+    });
+    document.getElementById("exhaleBtn").addEventListener("click", () => {
+      document.getElementById("exhaleBtn").className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-600 text-white transition";
+      document.getElementById("inhaleBtn").className = "px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 transition";
+      document.getElementById("lungL").setAttribute("rx", "24");
+      document.getElementById("lungR").setAttribute("rx", "24");
+      document.getElementById("diaphragmPath").setAttribute("d", "M 30 165 Q 110 135 190 165");
+      document.getElementById("airFlowLabel").textContent = "Air pushed OUT (Volume ↓, Pressure ↑)";
+      document.getElementById("ventilationDesc").innerHTML = `
+        <p><strong>1. External Intercostal Muscles:</strong> Relax (ပြေလျော့) → Ribs move DOWN &amp; IN</p>
+        <p><strong>2. Diaphragm:</strong> Relaxes &amp; becomes Dome-shaped (ခုံးတက်)</p>
+        <p><strong>3. Thoracic Volume &amp; Pressure:</strong> Volume ↓ (ကျဉ်းသွား) → Pressure ↑ (လေထုဖိအားများလာသဖြင့် လေထွက်သွား)</p>
+      `;
+    });
+
+    // Nephron Steps
+    const NEPHRON_STEPS = [
+      {
+        title: "1. Ultrafiltration (Glomerulus & Bowman's Capsule)",
+        desc: "သွေးဖိအားမြင့်မားမှုကြောင့် ရေ၊ Glucose၊ Amino acids၊ ဆားနှင့် Urea တို့သည် Bowman's capsule ထဲသို့ စစ်ထုတ်ခံရသည်။ Blood cells နှင့် Plasma proteins များ ကျန်ရစ်သည်။"
+      },
+      {
+        title: "2. Selective Reabsorption (Proximal Convoluted Tubule)",
+        desc: "Glucose အားလုံး၊ Amino acids နှင့် ရေအများစုကို Active transport နှင့် Osmosis ဖြင့် သွေးကြောထဲသို့ ပြန်လည်စုပ်ယူသည်။"
+      },
+      {
+        title: "3. Osmoregulation (Loop of Henle & Collecting Duct)",
+        desc: "ADH ဟော်မုန်း၏ ထိန်းချုပ်မှုဖြင့် Collecting duct မှ ရေပြန်လည်စုပ်ယူမှုကို ချိန်ညှိပြီး ဆီးပြင်းအားကို ထိန်းသိမ်းသည်။"
+      },
+      {
+        title: "4. Excretion (Urine Formation)",
+        desc: "ကျန်ရှိသော Urea၊ ပိုလျှံသည့် ဆားနှင့် ရေတို့သည် Urine အဖြစ် Bladder မှတစ်ဆင့် စွန့်ထုတ်ခံရသည်။"
+      }
+    ];
+    document.getElementById("nephronBtns").addEventListener("click", (e) => {
+      const btn = e.target.closest(".ns-btn");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-ns"));
+      document.querySelectorAll(".ns-btn").forEach((b) => {
+        b.className = b === btn
+          ? "ns-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-600 text-white"
+          : "ns-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700";
+      });
+      document.getElementById("nsTitle").textContent = NEPHRON_STEPS[idx].title;
+      document.getElementById("nsDesc").textContent = NEPHRON_STEPS[idx].desc;
+    });
+
+    // Feedback Switcher
+    document.getElementById("negFbBtn").addEventListener("click", () => {
+      document.getElementById("negFbBtn").className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-600 text-white";
+      document.getElementById("posFbBtn").className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700";
+      document.getElementById("feedbackCard").className = "p-5 rounded-2xl border border-cyan-200 bg-cyan-50/50 text-xs sm:text-sm space-y-2";
+      document.getElementById("feedbackCard").innerHTML = `
+        <h4 class="font-bold text-cyan-950">Negative Feedback (တည်ငြိမ်မှုကို ပြန်လည်ထိန်းညှိခြင်း)</h4>
+        <p class="text-slate-700 leading-relaxed">
+          ပြောင်းလဲမှုတစ်ခု ဖြစ်ပေါ်သောအခါ မူလပုံမှန်အခြေအနေသို့ ပြန်လည်ရောက်ရှိအောင် ဆန့်ကျင်ဘက်တုံ့ပြန်သည့် စနစ်ဖြစ်သည်။ ဥပမာ — <strong>ADH (Antidiuretic Hormone)</strong> ဖြင့် ခန္ဓာကိုယ်တွင်း ရေပမာဏ ထိန်းညှိခြင်း နှင့် သွေးတွင်းသကြားဓာတ် ထိန်းညှိခြင်း။
+        </p>
+      `;
+    });
+    document.getElementById("posFbBtn").addEventListener("click", () => {
+      document.getElementById("posFbBtn").className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 text-white";
+      document.getElementById("negFbBtn").className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700";
+      document.getElementById("feedbackCard").className = "p-5 rounded-2xl border border-amber-200 bg-amber-50/50 text-xs sm:text-sm space-y-2";
+      document.getElementById("feedbackCard").innerHTML = `
+        <h4 class="font-bold text-amber-950">Positive Feedback (ဖြစ်စဉ်ကို ပိုမိုအားကောင်းစေခြင်း)</h4>
+        <p class="text-slate-700 leading-relaxed">
+          မူလပြောင်းလဲမှုကို ပိုမိုတိုးပွားစေသည့် စနစ်ဖြစ်သည်။ ဥပမာ — အပင်တွင် <strong>Ethylene ဓာတ်ငွေ့</strong> ကြောင့် သရက်သီးမှည့်ခြင်း (စာအုပ် p.171 တွင် human ဟု ပုံစာမှားထား) နှင့် လူသားတွင် မိခင်နို့တိုက်ကျွေးစဉ် <strong>Prolactin / Oxytocin</strong> ထွက်ရှိခြင်း။
+        </p>
+      `;
+    });
+
+    // Quiz
+    const QUIZ = [
+      {
+        q: "1. What is the approximate total surface area of the ~700 million alveoli in human lungs?",
+        opts: ["6 m²", "60 m²", "600 m²", "0.6 m²"],
+        ans: 1
+      },
+      {
+        q: "2. Which hormone lowers blood glucose levels by stimulating glycogen formation in the liver?",
+        opts: ["Glucagon", "ADH", "Insulin", "Oxytocin"],
+        ans: 2
+      },
+      {
+        q: "3. Which mechanism in fish gills maximizes oxygen uptake from water?",
+        opts: ["Counter-current flow", "Positive feedback", "Guttation", "Plasmolysis"],
+        ans: 0
+      }
+    ];
+    const quizBox = document.getElementById("quizContainer");
+    quizBox.innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+        <p class="text-xs sm:text-sm font-bold text-slate-900 mb-2.5">${item.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-cyan-500 transition">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+    quizBox.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn) return;
+      const qi = Number(btn.getAttribute("data-q"));
+      const oi = Number(btn.getAttribute("data-o"));
+      quizBox.querySelectorAll(`[data-q="${qi}"]`).forEach((s, idx) => {
+        if (idx === QUIZ[qi].ans) s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-500 text-xs font-bold text-emerald-900";
+        else if (idx === oi) s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-rose-100 border border-rose-400 text-xs font-semibold text-rose-900";
+        else s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-400";
+      });
+    });
+
+    // 3D Alveoli
+    function init3DAlveoli() {
+      const container = document.getElementById("alveoli3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.5, 5.2);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(4, 6, 5);
+      scene.add(dLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const alvMat = new THREE.MeshStandardMaterial({ color: 0xfda4af, transparent: true, opacity: 0.75, roughness: 0.35 });
+      const coords = [[0, 0, 0], [-0.85, 0.4, 0.3], [0.85, 0.3, -0.2], [0.3, -0.7, 0.5], [-0.5, -0.6, -0.4], [0, 0.9, -0.2]];
+      coords.forEach(([x, y, z]) => {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(0.65, 20, 20), alvMat);
+        s.position.set(x, y, z);
+        group.add(s);
+      });
+
+      // Capillary ring
+      const cap = new THREE.Mesh(
+        new THREE.TorusGeometry(1.35, 0.12, 12, 40),
+        new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.3 })
+      );
+      cap.rotation.x = Math.PI / 3;
+      group.add(cap);
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        group.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.03;
+        const scale = 1 + Math.sin(t) * 0.04;
+        group.scale.set(scale, scale, scale);
+        if (!dragging) group.rotation.y += 0.005;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    // 3D Nephron
+    function init3DNephron() {
+      const container = document.getElementById("nephron3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.5, 6.2);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(4, 6, 5);
+      scene.add(dLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Bowman's capsule + Glomerulus
+      const capsule = new THREE.Mesh(
+        new THREE.SphereGeometry(0.55, 20, 20),
+        new THREE.MeshStandardMaterial({ color: 0xfde047, transparent: true, opacity: 0.45 })
+      );
+      capsule.position.set(-1.6, 1.0, 0);
+      const glom = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xef4444 })
+      );
+      glom.position.set(-1.6, 1.0, 0);
+      group.add(capsule, glom);
+
+      // Nephron Tubule Curve (PCT -> Loop of Henle -> DCT -> Collecting Duct)
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-1.2, 1.0, 0),
+        new THREE.Vector3(-0.6, 1.2, 0.4),
+        new THREE.Vector3(-0.3, -1.4, 0.2),
+        new THREE.Vector3(0.3, -1.4, -0.2),
+        new THREE.Vector3(0.6, 1.1, -0.3),
+        new THREE.Vector3(1.4, 1.1, 0),
+        new THREE.Vector3(1.4, -1.6, 0)
+      ]);
+      const tubeGeo = new THREE.TubeGeometry(curve, 64, 0.13, 12, false);
+      const tubeMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.35 });
+      const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      group.add(tubeMesh);
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        group.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!dragging) group.rotation.y += 0.005;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      init3DAlveoli();
+      init3DNephron();
+    });
+  </script>
+</body>
+</html>
