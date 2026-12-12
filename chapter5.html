@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 5: Continuation of Life — Grade 11 Biology</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .article-prose p {
+      line-height: 1.8;
+    }
+    .three-container {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #3b0764 0%, #0f172a 100%);
+      cursor: grab;
+    }
+    .three-container:active {
+      cursor: grabbing;
+    }
+    .toc-link.active {
+      background-color: #f5f3ff;
+      color: #5b21b6;
+      border-left-color: #7c3aed;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="backIndexBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Index</span>
+        </button>
+        <button id="prevChapterBtn" type="button" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition shrink-0">
+          ← Ch 4
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-violet-800 shrink-0">Chapter 5</span>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Continuation of Life</h1>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate">သက်ရှိမျိုးဆက် ပြန့်ပွားခြင်း • Pages 172–225</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="markCompleteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-violet-200 bg-violet-50 text-violet-800 hover:bg-violet-100 transition">
+          Mark Complete
+        </button>
+        <button id="nextChapterBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-violet-600 text-white text-xs font-semibold transition">
+          <span>Ch 6</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Sidebar Table of Contents -->
+    <aside class="lg:col-span-3">
+      <div class="lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Chapter 5 Contents</h2>
+        <nav class="space-y-1 text-xs">
+          <a href="#sec-cell-division" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">5.1 3D Mitosis &amp; Meiosis</a>
+          <a href="#sec-inheritance" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">5.2 Inheritance &amp; Punnett Square</a>
+          <a href="#sec-mutation" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">5.3 3D Chromosomes &amp; Mutation</a>
+          <a href="#sec-evolution" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">5.4–5 Evolution &amp; Nature/Nurture</a>
+          <a href="#sec-quiz" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">Quick Concept Check</a>
+        </nav>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 px-2">
+          <p class="text-[11px] font-semibold text-slate-500 mb-1">Interactive Modules</p>
+          <ul class="text-[11px] text-slate-600 space-y-1">
+            <li>• 3D Mitosis Phase Explorer</li>
+            <li>• Interactive Punnett Square</li>
+            <li>• 3D Chromosome &amp; Trisomy 21</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Article Content -->
+    <main class="lg:col-span-9 space-y-10 article-prose">
+      <!-- Intro Banner -->
+      <section class="rounded-3xl bg-gradient-to-br from-violet-600 via-purple-700 to-slate-900 text-white p-6 sm:p-8 shadow-md">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-violet-100 text-xs font-semibold mb-3">
+          <span>Chapter 5 • Pages 172–225 (54 Pages) • Conceptual Study Article</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Continuation of Life (သက်ရှိမျိုးဆက် ပြန့်ပွားခြင်း)</h2>
+        <p class="text-sm sm:text-base text-violet-50/90 leading-relaxed max-w-3xl">
+          ဆဲလ်ပွားခြင်း (Mitosis နှင့် Meiosis)၊ Mendel ၏ မျိုးရိုးဗီဇဆက်ခံမှု နိယာမများ၊ ဗီဇပြောင်းလဲခြင်း (Mutation)၊ ဆင့်ကဲဖြစ်စဉ် (Natural &amp; Artificial Selection) နှင့် Nature vs. Nurture တို့ကို 3D မော်ဒယ်များနှင့် Punnett Square Simulator တို့ဖြင့် လေ့လာပါမည်။
+        </p>
+      </section>
+
+      <!-- SECTION 5.1: 3D MITOSIS & MEIOSIS -->
+      <article id="sec-cell-division" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-violet-700 uppercase tracking-wider">Section 5.1 • pp. 172–184</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Cell Cycle, 3D Mitosis &amp; Meiosis</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-violet-50 text-violet-800 border border-violet-200 font-semibold">Interactive 3D Mitosis</span>
+        </div>
+
+        <!-- 3D Mitosis Viewer -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="mitosis3d" class="three-container">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Mitosis Phase Visualizer • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">Select Mitotic Stage (PMAT)</h4>
+            <div class="grid grid-cols-2 gap-1.5" id="mitosisBtns">
+              <button type="button" data-phase="prophase" class="mit-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white">1. Prophase</button>
+              <button type="button" data-phase="metaphase" class="mit-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">2. Metaphase</button>
+              <button type="button" data-phase="anaphase" class="mit-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">3. Anaphase</button>
+              <button type="button" data-phase="telophase" class="mit-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700">4. Telophase</button>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 text-xs">
+              <h5 id="mitTitle" class="font-bold text-violet-900 mb-1">Prophase</h5>
+              <p id="mitDesc" class="text-slate-600 leading-relaxed">
+                Chromosomes များ ကျစ်လစ်ထင်ရှားလာပြီး Spindle fibres များ ဖြစ်ပေါ်လာကာ Nuclear membrane ပျောက်ကွယ်သွားသည်။
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table: Mitosis vs Meiosis -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-100 text-slate-700 font-bold">
+              <tr>
+                <th class="p-3">Feature</th>
+                <th class="p-3">Mitosis (5.1.2)</th>
+                <th class="p-3">Meiosis (5.1.3)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr><td class="p-3 font-semibold">Daughter Cells</td><td class="p-3">2 Diploid (2n) cells</td><td class="p-3">4 Haploid (n) gametes</td></tr>
+              <tr><td class="p-3 font-semibold">Genetic Identity</td><td class="p-3">Identical to parent</td><td class="p-3">Genetically varied (Crossing over in Prophase I)</td></tr>
+              <tr><td class="p-3 font-semibold">Divisions</td><td class="p-3">1 division</td><td class="p-3">2 divisions (Meiosis I &amp; II; p.182 Note: Prophase II forms new spindles)</td></tr>
+              <tr><td class="p-3 font-semibold">Function</td><td class="p-3">Growth, tissue repair, asexual reproduction</td><td class="p-3">Gamete formation for sexual reproduction</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- SECTION 5.2: INHERITANCE & PUNNETT SQUARE -->
+      <article id="sec-inheritance" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-violet-700 uppercase tracking-wider">Section 5.2 • pp. 185–199</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Patterns of Inheritance &amp; Punnett Square Simulator</h3>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-violet-50/70 border border-violet-200">
+            <h4 class="font-bold text-violet-950 mb-1">Mendel's Laws &amp; Crosses</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>1st Law (Segregation):</strong> Gametes ဖွဲ့စည်းချိန်တွင် Alleles များ ခွဲထွက်သည်။<br/>
+              • <strong>Testcross:</strong> Dominant phenotype ၏ Genotype သိရန် Homozygous recessive (tt) နှင့် မျိုးစပ်ခြင်း။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+            <h4 class="font-bold text-sky-950 mb-1">Codominance vs. Incomplete</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Codominance:</strong> Allele နှစ်ခုလုံး ပေါ်လွင် (ဥပမာ — AB blood group IᴬIᴮ)။<br/>
+              • <strong>Incomplete Dominance:</strong> ကြားအရောင် ပေါ်လွင် (Red × White → Pink)။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <h4 class="font-bold text-emerald-950 mb-1">ABO &amp; XY Sex Determination</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Multiple Alleles:</strong> Iᴬ, Iᴮ (codominant), i (recessive) → A, B, AB, O.<br/>
+              • <strong>Sex:</strong> XX (Female) × XY (Male) → 1:1 (50% : 50%)။
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Punnett Square -->
+        <div class="rounded-2xl border border-violet-200 bg-violet-50/50 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Interactive Punnett Square Simulator</h4>
+              <p class="text-xs text-slate-500">မိဘ Genotype စုံတွဲကို ရွေးချယ်၍ မျိုးဆက် Genotype/Phenotype အချိုးကို တွက်ချက်ပါ</p>
+            </div>
+            <select id="crossSelect" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800">
+              <option value="mono">Monohybrid: Tt × Tt (Tall × Tall)</option>
+              <option value="test">Testcross: Tt × tt (Tall × Dwarf)</option>
+              <option value="abo">ABO Blood: Iᴬi × Iᴮi (Group A × Group B)</option>
+              <option value="sex">Sex Chromosomes: XX × XY</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="md:col-span-6 overflow-x-auto">
+              <table id="punnettTable" class="w-full max-w-xs mx-auto text-center text-xs border-collapse"></table>
+            </div>
+            <div class="md:col-span-6 space-y-2 text-xs" id="punnettSummary"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 5.3: 3D CHROMOSOMES & MUTATION -->
+      <article id="sec-mutation" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-violet-700 uppercase tracking-wider">Section 5.3 • pp. 199–206</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">3D Chromosomes, Mutation &amp; Variation</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-violet-50 text-violet-800 border border-violet-200 font-semibold">Interactive 3D Chromosomes</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="chromo3d" class="three-container">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Chromosome Pair / Trisomy 21 • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+            <h4 class="text-sm font-bold text-slate-900">Chromosome State Switcher</h4>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="normalPairBtn" type="button" class="py-2 rounded-xl bg-violet-600 text-white font-semibold">Normal Pair (2n)</button>
+              <button id="trisomyBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold">Trisomy 21 (Down's)</button>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+              <p><strong>Chromosome Mutation:</strong> Down's syndrome (Trisomy 21 — Chromosome 21 တွင် ၃ ခုဖြစ်နေပြီး စုစုပေါင်း 47 ခု)။</p>
+              <p><strong>Gene Mutations:</strong> Albinism (recessive), Cystic fibrosis (recessive), Sickle-cell anaemia (HbS), Huntington's disease (dominant)။</p>
+              <p><strong>Variation:</strong> Continuous (Height, Weight — normal curve) vs. Discontinuous (ABO blood group)။</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 5.4-5: EVOLUTION & NATURE VS NURTURE -->
+      <article id="sec-evolution" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-4">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold text-violet-700 uppercase tracking-wider">Section 5.4–5.5 • pp. 207–215</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Evolution, Adaptation &amp; Nature vs. Nurture</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <h4 class="font-bold text-amber-950 mb-1">Natural vs. Artificial Selection (5.4)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Natural Selection:</strong> ပတ်ဝန်းကျင်နှင့် လိုက်လျောညီထွေရှိသူ (Survival of the fittest) ရှင်သန်မျိုးဆက်ပွားခြင်း (ဥပမာ — Camel adaptations)။<br/>
+              • <strong>Artificial Selection:</strong> လူသားများက လိုချင်သော ဗီဇကို ရွေးချယ်မျိုးစပ်ခြင်း (ဥပမာ — <em>Brassica oleracea</em> မှ Cabbage, Broccoli, Cauliflower, Kale)။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200">
+            <h4 class="font-bold text-indigo-950 mb-1">Nature vs. Nurture (5.5, Table 5.2)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Nature:</strong> မိဘထံမှ မျိုးရိုးဗီဇ (Genes) ဖြင့် ဆက်ခံရရှိသော လက္ခဏာများ (ဥပမာ — မျက်လုံးအရောင်၊ သွေးအုပ်စု)။<br/>
+              • <strong>Nurture:</strong> ပတ်ဝန်းကျင်၊ အစားအစာ၊ ပညာရေးနှင့် အတွေ့အကြုံများကြောင့် ဖြစ်ပေါ်လာသော လက္ခဏာများ။ <span class="text-[11px] text-amber-700">(Note: p.224 Q24 answer တွင် Natural/Artificial table မှားထည့်ထားသည်)</span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- QUICK CONCEPT CHECK -->
+      <article id="sec-quiz" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold text-violet-700 uppercase tracking-wider">Self-Check • Chapter 5</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-0.5">Quick Concept Check (အမြန်စစ်ဆေးမေးခွန်း)</h3>
+        </div>
+        <div id="quizContainer" class="space-y-4"></div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 Created by Cranberry • Grade 11 Biology (New Curriculum)</p>
+      <p>Chapter 5: Continuation of Life (pp. 172–225)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation
+    document.getElementById("backIndexBtn").addEventListener("click", () => { window.location.href = "index.html"; });
+    document.getElementById("prevChapterBtn").addEventListener("click", () => { window.location.href = "chapter4.html"; });
+    document.getElementById("nextChapterBtn").addEventListener("click", () => { window.location.href = "chapter6.html"; });
+
+    // Completion tracker
+    const STORAGE_KEY = "g11_bio_completed_chapters_v1";
+    function updateCompleteBtn() {
+      let done = false;
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        done = Array.isArray(arr) && arr.includes(5);
+      } catch (e) {}
+      const btn = document.getElementById("markCompleteBtn");
+      btn.textContent = done ? "✓ Completed" : "Mark Complete";
+      btn.className = done
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border border-violet-300 bg-violet-600 text-white transition"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border border-violet-200 bg-violet-50 text-violet-800 hover:bg-violet-100 transition";
+    }
+    document.getElementById("markCompleteBtn").addEventListener("click", () => {
+      try {
+        let arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(arr)) arr = [];
+        if (arr.includes(5)) arr = arr.filter((x) => x !== 5);
+        else arr.push(5);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch (e) {}
+      updateCompleteBtn();
+    });
+    updateCompleteBtn();
+
+    // Punnett Square Simulator
+    const CROSSES = {
+      mono: {
+        p1: ["T", "t"], p2: ["T", "t"],
+        cells: [["TT", "Tt"], ["Tt", "tt"]],
+        summary: "<p><strong>Genotype Ratio:</strong> 1 TT : 2 Tt : 1 tt</p><p><strong>Phenotype Ratio:</strong> 3 Tall : 1 Dwarf (75% : 25%)</p>"
+      },
+      test: {
+        p1: ["T", "t"], p2: ["t", "t"],
+        cells: [["Tt", "tt"], ["Tt", "tt"]],
+        summary: "<p><strong>Genotype Ratio:</strong> 1 Tt : 1 tt</p><p><strong>Phenotype Ratio:</strong> 1 Tall : 1 Dwarf (50% : 50%)</p>"
+      },
+      abo: {
+        p1: ["Iᴬ", "i"], p2: ["Iᴮ", "i"],
+        cells: [["IᴬIᴮ", "Iᴮi"], ["Iᴬi", "ii"]],
+        summary: "<p><strong>Genotypes:</strong> IᴬIᴮ, Iᴮi, Iᴬi, ii</p><p><strong>Phenotypes:</strong> 1 AB : 1 B : 1 A : 1 O (25% each)</p>"
+      },
+      sex: {
+        p1: ["X", "X"], p2: ["X", "Y"],
+        cells: [["XX", "XX"], ["XY", "XY"]],
+        summary: "<p><strong>Genotype Ratio:</strong> 2 XX : 2 XY</p><p><strong>Phenotype Ratio:</strong> 50% Female : 50% Male</p>"
+      }
+    };
+    function renderPunnett(key) {
+      const c = CROSSES[key];
+      document.getElementById("punnettTable").innerHTML = `
+        <tr>
+          <th class="p-2 border border-slate-200 bg-slate-100">Gametes</th>
+          <th class="p-2 border border-slate-200 bg-violet-100 text-violet-900">${c.p1[0]}</th>
+          <th class="p-2 border border-slate-200 bg-violet-100 text-violet-900">${c.p1[1]}</th>
+        </tr>
+        <tr>
+          <th class="p-2 border border-slate-200 bg-violet-100 text-violet-900">${c.p2[0]}</th>
+          <td class="p-3 border border-slate-200 font-bold text-slate-800">${c.cells[0][0]}</td>
+          <td class="p-3 border border-slate-200 font-bold text-slate-800">${c.cells[0][1]}</td>
+        </tr>
+        <tr>
+          <th class="p-2 border border-slate-200 bg-violet-100 text-violet-900">${c.p2[1]}</th>
+          <td class="p-3 border border-slate-200 font-bold text-slate-800">${c.cells[1][0]}</td>
+          <td class="p-3 border border-slate-200 font-bold text-slate-800">${c.cells[1][1]}</td>
+        </tr>
+      `;
+      document.getElementById("punnettSummary").innerHTML = c.summary;
+    }
+    document.getElementById("crossSelect").addEventListener("change", (e) => renderPunnett(e.target.value));
+    renderPunnett("mono");
+
+    // Quiz
+    const QUIZ = [
+      {
+        q: "1. In which phase of Meiosis does crossing over occur?",
+        opts: ["Prophase I", "Metaphase II", "Anaphase I", "Telophase II"],
+        ans: 0
+      },
+      {
+        q: "2. Which genetic disorder is caused by Trisomy 21 (an extra chromosome 21)?",
+        opts: ["Albinism", "Down's syndrome", "Cystic fibrosis", "Huntington's disease"],
+        ans: 1
+      },
+      {
+        q: "3. Which blood group demonstrates codominance?",
+        opts: ["Group O (ii)", "Group A (Iᴬi)", "Group AB (IᴬIᴮ)", "Group B (Iᴮi)"],
+        ans: 2
+      }
+    ];
+    const quizBox = document.getElementById("quizContainer");
+    quizBox.innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+        <p class="text-xs sm:text-sm font-bold text-slate-900 mb-2.5">${item.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-violet-500 transition">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+    quizBox.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn) return;
+      const qi = Number(btn.getAttribute("data-q"));
+      const oi = Number(btn.getAttribute("data-o"));
+      quizBox.querySelectorAll(`[data-q="${qi}"]`).forEach((s, idx) => {
+        if (idx === QUIZ[qi].ans) s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-500 text-xs font-bold text-emerald-900";
+        else if (idx === oi) s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-rose-100 border border-rose-400 text-xs font-semibold text-rose-900";
+        else s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-400";
+      });
+    });
+
+    // 3D Mitosis Visualizer
+    function init3DMitosis() {
+      const container = document.getElementById("mitosis3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 1.0, 5.8);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(4, 6, 5);
+      scene.add(dLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      const cellMem = new THREE.Mesh(
+        new THREE.SphereGeometry(2.1, 32, 24),
+        new THREE.MeshStandardMaterial({ color: 0xa78bfa, transparent: true, opacity: 0.18 })
+      );
+      group.add(cellMem);
+
+      // Chromatids (4 pairs -> 8 rods)
+      const chroms = [];
+      const matA = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.3 });
+      const matB = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3 });
+      for (let i = 0; i < 4; i++) {
+        const c1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.75, 12), i % 2 === 0 ? matA : matB);
+        const c2 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.75, 12), i % 2 === 0 ? matA : matB);
+        group.add(c1, c2);
+        chroms.push([c1, c2]);
+      }
+
+      const PHASE_INFO = {
+        prophase: {
+          title: "1. Prophase",
+          desc: "Chromosomes များ ကျစ်လစ်ထင်ရှားလာပြီး Spindle fibres များ ဖြစ်ပေါ်လာကာ Nuclear membrane ပျောက်ကွယ်သွားသည်။"
+        },
+        metaphase: {
+          title: "2. Metaphase",
+          desc: "Chromosomes များသည် ဆဲလ်၏ အလယ်မျဉ်း (Equatorial plate) တစ်လျှောက်တွင် တန်းစီနေရာယူကြသည်။"
+        },
+        anaphase: {
+          title: "3. Anaphase",
+          desc: "Sister chromatids များ ကွဲထွက်သွားပြီး Spindle fibres များက ဆန့်ကျင်ဘက် ဝင်ရိုးစွန်း (Poles) များဆီသို့ ဆွဲယူသွားသည်။"
+        },
+        telophase: {
+          title: "4. Telophase",
+          desc: "ဝင်ရိုးစွန်းတစ်ဖက်စီတွင် Nuclear membrane အသစ်များ ပြန်ပေါ်လာပြီး Cytokinesis ဖြင့် Daughter cell (၂) ခု ဖြစ်ပေါ်သည်။"
+        }
+      };
+
+      function setPhase(phase) {
+        chroms.forEach(([c1, c2], idx) => {
+          const y = (idx - 1.5) * 0.65;
+          if (phase === "prophase") {
+            c1.position.set((idx - 1.5) * 0.45, Math.sin(idx) * 0.4, 0.2);
+            c2.position.set((idx - 1.5) * 0.45 + 0.12, Math.sin(idx) * 0.4, 0.2);
+            c1.rotation.z = 0.4; c2.rotation.z = -0.4;
+          } else if (phase === "metaphase") {
+            c1.position.set(-0.08, y, 0);
+            c2.position.set(0.08, y, 0);
+            c1.rotation.z = 0.25; c2.rotation.z = -0.25;
+          } else if (phase === "anaphase") {
+            c1.position.set(-1.1, y, 0);
+            c2.position.set(1.1, y, 0);
+            c1.rotation.z = 0; c2.rotation.z = 0;
+          } else {
+            c1.position.set(-1.35, y * 0.6, 0);
+            c2.position.set(1.35, y * 0.6, 0);
+            c1.rotation.z = 0.2; c2.rotation.z = -0.2;
+          }
+        });
+        document.getElementById("mitTitle").textContent = PHASE_INFO[phase].title;
+        document.getElementById("mitDesc").textContent = PHASE_INFO[phase].desc;
+      }
+      setPhase("prophase");
+
+      document.getElementById("mitosisBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest(".mit-btn");
+        if (!btn) return;
+        document.querySelectorAll(".mit-btn").forEach((b) => {
+          b.className = b === btn
+            ? "mit-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white"
+            : "mit-btn px-2.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700";
+        });
+        setPhase(btn.getAttribute("data-phase"));
+      });
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        group.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!dragging) group.rotation.y += 0.005;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    // 3D Chromosome Pair / Trisomy 21
+    function init3DChromo() {
+      const container = document.getElementById("chromo3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.5, 5.2);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(4, 6, 5);
+      scene.add(dLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      function makeXChrom(colorHex, xPos) {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35 });
+        const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.8, 16), mat);
+        arm1.rotation.z = 0.28;
+        const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 1.8, 16), mat);
+        arm2.rotation.z = -0.28;
+        const cent = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfde047 }));
+        g.add(arm1, arm2, cent);
+        g.position.x = xPos;
+        return g;
+      }
+
+      const ch1 = makeXChrom(0x38bdf8, -0.9);
+      const ch2 = makeXChrom(0xa855f7, 0);
+      const ch3 = makeXChrom(0xf43f5e, 0.9);
+      ch3.visible = false;
+      group.add(ch1, ch2, ch3);
+
+      document.getElementById("normalPairBtn").addEventListener("click", () => {
+        ch1.position.x = -0.6; ch2.position.x = 0.6; ch3.visible = false;
+        document.getElementById("normalPairBtn").className = "py-2 rounded-xl bg-violet-600 text-white font-semibold";
+        document.getElementById("trisomyBtn").className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold";
+      });
+      document.getElementById("trisomyBtn").addEventListener("click", () => {
+        ch1.position.x = -1.0; ch2.position.x = 0; ch3.visible = true;
+        document.getElementById("trisomyBtn").className = "py-2 rounded-xl bg-rose-600 text-white font-semibold";
+        document.getElementById("normalPairBtn").className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-semibold";
+      });
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        group.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!dragging) group.rotation.y += 0.006;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      init3DMitosis();
+      init3DChromo();
+    });
+  </script>
+</body>
+</html>
