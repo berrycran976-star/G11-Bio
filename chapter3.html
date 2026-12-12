@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 3: Photosynthesis and Respiration — Grade 11 Biology</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .article-prose p {
+      line-height: 1.8;
+    }
+    .three-container {
+      position: relative;
+      width: 100%;
+      height: 350px;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #064e3b 0%, #0f172a 100%);
+      cursor: grab;
+    }
+    .three-container:active {
+      cursor: grabbing;
+    }
+    .toc-link.active {
+      background-color: #f7fee7;
+      color: #3f6212;
+      border-left-color: #65a30d;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <button id="backIndexBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Index</span>
+        </button>
+        <button id="prevChapterBtn" type="button" class="hidden sm:inline-flex items-center px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition shrink-0">
+          ← Ch 2
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-lime-100 text-lime-800 shrink-0">Chapter 3</span>
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Photosynthesis and Respiration</h1>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate">အလင်းမှီအစာဖွဲ့ခြင်းနှင့် အသက်ရှူခြင်းဖြစ်စဉ် • Pages 98–128</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="markCompleteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-lime-200 bg-lime-50 text-lime-800 hover:bg-lime-100 transition">
+          Mark Complete
+        </button>
+        <button id="nextChapterBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-lime-600 text-white text-xs font-semibold transition">
+          <span>Ch 4</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Sidebar Table of Contents -->
+    <aside class="lg:col-span-3">
+      <div class="lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-2">Chapter 3 Contents</h2>
+        <nav class="space-y-1 text-xs">
+          <a href="#sec-leaf" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">3.1.1 Leaf &amp; 3D Chloroplast</a>
+          <a href="#sec-reactions" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">3.1.2–4 Reactions &amp; Factors</a>
+          <a href="#sec-respiration" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">3.2 3D Mitochondrion &amp; ATP</a>
+          <a href="#sec-relationship" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">3.3 Photosynthesis vs. Respiration</a>
+          <a href="#sec-quiz" class="toc-link block px-3 py-2 rounded-lg border-l-2 border-transparent text-slate-600 hover:bg-slate-50 transition">Quick Concept Check</a>
+        </nav>
+
+        <div class="mt-5 pt-4 border-t border-slate-100 px-2">
+          <p class="text-[11px] font-semibold text-slate-500 mb-1">Interactive Modules</p>
+          <ul class="text-[11px] text-slate-600 space-y-1">
+            <li>• 3D Chloroplast Cutaway</li>
+            <li>• Limiting Factors Simulator</li>
+            <li>• 3D Mitochondrion &amp; ATP</li>
+            <li>• Energy Balance Cycle Diagram</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Article Content -->
+    <main class="lg:col-span-9 space-y-10 article-prose">
+      <!-- Intro Banner -->
+      <section class="rounded-3xl bg-gradient-to-br from-lime-600 via-emerald-700 to-slate-900 text-white p-6 sm:p-8 shadow-md">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-lime-100 text-xs font-semibold mb-3">
+          <span>Chapter 3 • Pages 98–128 (31 Pages) • Conceptual Study Article</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">Photosynthesis and Respiration</h2>
+        <p class="text-sm sm:text-base text-emerald-50/90 leading-relaxed max-w-3xl">
+          အစိမ်းရောင်အပင်များက နေရောင်ခြည်စွမ်းအင်ကို အသုံးပြု၍ အစာချက်လုပ်ခြင်း (Photosynthesis) နှင့် သက်ရှိဆဲလ်များက ထိုအစာမှ စွမ်းအင် (ATP) ပြန်လည်ထုတ်လုပ်ခြင်း (Respiration) တို့၏ ချိတ်ဆက်လည်ပတ်ပုံကို 3D Chloroplast၊ 3D Mitochondrion နှင့် Limiting Factors Simulator တို့ဖြင့် လေ့လာပါမည်။
+        </p>
+      </section>
+
+      <!-- SECTION 3.1.1: LEAF & 3D CHLOROPLAST -->
+      <article id="sec-leaf" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-lime-700 uppercase tracking-wider">Section 3.1.1 • pp. 99–104</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Structure of a Leaf &amp; 3D Chloroplast</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-lime-50 text-lime-800 border border-lime-200 font-semibold">Interactive 3D Organelle</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-lime-50/60 border border-lime-200">
+            <h4 class="font-bold text-lime-950 mb-1.5">Leaf Cross-Section (သစ်ရွက်တည်ဆောက်ပုံ)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              • <strong>Cuticle &amp; Upper Epidermis:</strong> အလင်းပေါက်၍ ရေဆုံးရှုံးမှု ကာကွယ်သည်။<br/>
+              • <strong>Palisade Mesophyll:</strong> Chloroplasts အများဆုံးပါဝင်ပြီး အလင်းစုပ်ယူမှု အဓိကနေရာဖြစ်သည်။<br/>
+              • <strong>Spongy Mesophyll:</strong> လေဟာနယ်များပါဝင်၍ CO₂/O₂ ဓာတ်ငွေ့ဖလှယ်ပေးသည်။<br/>
+              • <strong>Xylem &amp; Phloem:</strong> ရေသယ်ယူခြင်းနှင့် Sucrose အစာပို့ဆောင်ခြင်း။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+            <h4 class="font-bold text-emerald-950 mb-1.5">Chlorophyll &amp; Light Absorption</h4>
+            <p class="text-slate-700 leading-relaxed">
+              Chlorophyll သည် အပြာရောင်အလင်း <strong>480 nm</strong> နှင့် အနီရောင်အလင်း <strong>700 nm</strong> လှိုင်းအလျားများကို အဓိက စုပ်ယူပြီး အစိမ်းရောင် (~500–600 nm) ကို ပြန်ဟပ်သဖြင့် သစ်ရွက်များ စိမ်းနေခြင်းဖြစ်သည်။
+            </p>
+          </div>
+        </div>
+
+        <!-- 3D Chloroplast -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="chloroplast3d" class="three-container">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Chloroplast (Grana &amp; Stroma) • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900 mb-2">Chloroplast Part Inspector</h4>
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                <button type="button" data-cp="grana" class="cp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white">Grana (Thylakoids)</button>
+                <button type="button" data-cp="stroma" class="cp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Stroma</button>
+                <button type="button" data-cp="envelope" class="cp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700">Double Membrane</button>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 text-xs">
+                <h5 id="cpTitle" class="font-bold text-emerald-800 mb-1">Grana (Stacked Thylakoid Discs)</h5>
+                <p id="cpDesc" class="text-slate-600 leading-relaxed">
+                  Chlorophyll များ တည်ရှိရာနေရာဖြစ်ပြီး <strong>Light Reaction</strong> ဖြစ်ပွားသည်။ နေရောင်ခြည်စွမ်းအင်ဖြင့် ရေကိုခွဲထုတ် (Photolysis) ၍ O₂ ထုတ်လွှတ်ကာ ATP နှင့် NADPH ဖွဲ့စည်းသည်။
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 3.1.2-4: REACTIONS & LIMITING FACTORS -->
+      <article id="sec-reactions" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-lime-700 uppercase tracking-wider">Section 3.1.2–3.1.4 • pp. 105–111</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">Light &amp; Dark Reactions + Limiting Factors</h3>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900 text-white text-center">
+          <p class="text-xs text-lime-300 font-semibold mb-1">Photosynthesis Overall Equation (Corrected from p.106 "602" typo)</p>
+          <p class="text-sm sm:text-base font-mono font-bold">6CO₂ + 6H₂O &nbsp;—[Light, Chlorophyll]→&nbsp; C₆H₁₂O₆ + 6O₂</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl border border-slate-200 bg-amber-50/50">
+            <h4 class="font-bold text-amber-950 mb-1">Light Reaction (Grana / Thylakoids)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              အလင်းရောင် တိုက်ရိုက်လိုအပ်သည်။ ရေမော်လီကျူးကို ခွဲထုတ်၍ Oxygen (O₂) ထွက်ရှိပြီး ATP နှင့် NADPH စွမ်းအင်သယ်ဆောင်သည့် မော်လီကျူးများ ထုတ်လုပ်သည်။
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl border border-slate-200 bg-sky-50/50">
+            <h4 class="font-bold text-sky-950 mb-1">Dark Reaction / Calvin Cycle (Stroma)</h4>
+            <p class="text-slate-700 leading-relaxed">
+              အလင်းရောင် တိုက်ရိုက်မလိုသော်လည်း Light Reaction မှရသော ATP နှင့် NADPH ကို အသုံးပြု၍ CO₂ ကို Glucose (C₆H₁₂O₆) အဖြစ် ပြောင်းလဲပေးသည်။
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Limiting Factors Simulator -->
+        <div class="rounded-2xl border border-lime-200 bg-lime-50/50 p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Interactive Limiting Factors Simulator (Table 3.3)</h4>
+              <p class="text-xs text-slate-500">Slider များကို ရွှေ့၍ အလင်းမှီအစာဖွဲ့နှုန်းနှင့် ကန့်သတ်အကြောင်းရင်း (Limiting Factor) ကို စမ်းသပ်ပါ</p>
+            </div>
+            <span id="limitingBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold shrink-0">Rate: 72%</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="flex justify-between font-semibold mb-1">
+                <span>Light Intensity</span>
+                <span id="lightVal" class="text-amber-700">70%</span>
+              </div>
+              <input id="lightSlider" type="range" min="0" max="100" value="70" class="w-full accent-amber-500" />
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="flex justify-between font-semibold mb-1">
+                <span>Temperature (°C)</span>
+                <span id="tempVal" class="text-rose-700">28°C</span>
+              </div>
+              <input id="tempSlider" type="range" min="5" max="50" value="28" class="w-full accent-rose-500" />
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <div class="flex justify-between font-semibold mb-1">
+                <span>CO₂ Concentration</span>
+                <span id="co2Val" class="text-sky-700">0.04%</span>
+              </div>
+              <input id="co2Slider" type="range" min="1" max="12" value="4" class="w-full accent-sky-600" />
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-3.5">
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden mb-2">
+              <div id="rateBar" class="h-full bg-gradient-to-r from-lime-500 to-emerald-600 transition-all duration-200" style="width: 50%;"></div>
+            </div>
+            <p id="limitingMsg" class="text-xs text-slate-700 font-medium"></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 3.2: 3D MITOCHONDRION & RESPIRATION -->
+      <article id="sec-respiration" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold text-lime-700 uppercase tracking-wider">Section 3.2 • pp. 112–123</span>
+            <h3 class="text-xl font-bold text-slate-900 mt-0.5">3D Mitochondrion, Aerobic / Anaerobic Respiration &amp; ATP</h3>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">Interactive 3D Organelle</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div class="lg:col-span-7">
+            <div id="mito3d" class="three-container" style="background: radial-gradient(circle at center, #451a03 0%, #0f172a 100%);">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-medium pointer-events-none">
+                3D Mitochondrion (Cristae &amp; ATP) • Drag to rotate
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-3 text-xs">
+            <h4 class="text-sm font-bold text-slate-900">Aerobic vs. Anaerobic Respiration</h4>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <p class="font-bold text-emerald-800 mb-1">Aerobic Respiration (2830 kJ energy)</p>
+              <p class="font-mono text-[11px] text-slate-800">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 2830 kJ (ATP)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <p class="font-bold text-amber-800 mb-1">Anaerobic — Yeast (Alcohol Fermentation)</p>
+              <p class="text-slate-600">Glucose → Ethanol + CO₂ + Little energy</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <p class="font-bold text-rose-800 mb-1">Anaerobic — Muscle (Lactic Acid &amp; Oxygen Debt)</p>
+              <p class="text-slate-600">Glucose → Lactic acid + Little energy (အားကစားအပြီး အသည်းတွင် O₂ ဖြင့် ပြန်လည်ချေဖျက်)</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SECTION 3.3: RELATIONSHIP DIAGRAM -->
+      <article id="sec-relationship" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold text-lime-700 uppercase tracking-wider">Section 3.3 • pp. 123–124</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-0.5">Relationship Between Photosynthesis &amp; Respiration</h3>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:p-6 flex justify-center">
+          <svg viewBox="0 0 520 220" class="w-full max-w-xl h-auto">
+            <!-- Top Arc: Glucose + O2 -->
+            <path d="M 135 75 Q 260 15 385 75" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#arrowGreen)" />
+            <rect x="195" y="25" width="130" height="24" rx="12" fill="#dcfce7" stroke="#22c55e" />
+            <text x="260" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">Glucose + 6O₂</text>
+
+            <!-- Bottom Arc: CO2 + H2O -->
+            <path d="M 385 145 Q 260 205 135 145" fill="none" stroke="#0284c7" stroke-width="3" />
+            <rect x="195" y="170" width="130" height="24" rx="12" fill="#e0f2fe" stroke="#38bdf8" />
+            <text x="260" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#075985">6CO₂ + 6H₂O</text>
+
+            <!-- Chloroplast Box -->
+            <rect x="20" y="75" width="130" height="70" rx="16" fill="#15803d" />
+            <text x="85" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Chloroplast</text>
+            <text x="85" y="122" text-anchor="middle" font-size="10" fill="#dcfce7">Photosynthesis</text>
+            <text x="85" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">☀ Sunlight Energy In</text>
+
+            <!-- Mitochondrion Box -->
+            <rect x="370" y="75" width="130" height="70" rx="16" fill="#b45309" />
+            <text x="435" y="105" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">Mitochondrion</text>
+            <text x="435" y="122" text-anchor="middle" font-size="10" fill="#fef3c7">Respiration</text>
+            <text x="435" y="65" text-anchor="middle" font-size="10" font-weight="700" fill="#be123c">⚡ ATP Energy Out</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- QUICK CONCEPT CHECK -->
+      <article id="sec-quiz" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+        <div class="border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold text-lime-700 uppercase tracking-wider">Self-Check • Chapter 3</span>
+          <h3 class="text-lg font-bold text-slate-900 mt-0.5">Quick Concept Check (အမြန်စစ်ဆေးမေးခွန်း)</h3>
+        </div>
+        <div id="quizContainer" class="space-y-4"></div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 Created by Cranberry • Grade 11 Biology (New Curriculum)</p>
+      <p>Chapter 3: Photosynthesis and Respiration (pp. 98–128)</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navigation buttons
+    document.getElementById("backIndexBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+    document.getElementById("prevChapterBtn").addEventListener("click", () => {
+      window.location.href = "chapter2.html";
+    });
+    document.getElementById("nextChapterBtn").addEventListener("click", () => {
+      window.location.href = "chapter4.html";
+    });
+
+    // Completion tracker
+    const STORAGE_KEY = "g11_bio_completed_chapters_v1";
+    function updateCompleteBtn() {
+      let done = false;
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        done = Array.isArray(arr) && arr.includes(3);
+      } catch (e) {}
+      const btn = document.getElementById("markCompleteBtn");
+      btn.textContent = done ? "✓ Completed" : "Mark Complete";
+      btn.className = done
+        ? "px-3 py-1.5 rounded-xl text-xs font-semibold border border-lime-300 bg-lime-600 text-white transition"
+        : "px-3 py-1.5 rounded-xl text-xs font-semibold border border-lime-200 bg-lime-50 text-lime-800 hover:bg-lime-100 transition";
+    }
+    document.getElementById("markCompleteBtn").addEventListener("click", () => {
+      try {
+        let arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(arr)) arr = [];
+        if (arr.includes(3)) arr = arr.filter((x) => x !== 3);
+        else arr.push(3);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+      } catch (e) {}
+      updateCompleteBtn();
+    });
+    updateCompleteBtn();
+
+    // Chloroplast Part Inspector
+    const CP_INFO = {
+      grana: {
+        title: "Grana (Stacked Thylakoid Discs)",
+        desc: "Chlorophyll များ တည်ရှိရာနေရာဖြစ်ပြီး Light Reaction ဖြစ်ပွားသည်။ နေရောင်ခြည်စွမ်းအင်ဖြင့် ရေကိုခွဲထုတ် (Photolysis) ၍ O₂ ထုတ်လွှတ်ကာ ATP နှင့် NADPH ဖွဲ့စည်းသည်။"
+      },
+      stroma: {
+        title: "Stroma (Fluid Matrix)",
+        desc: "Grana များကို ဝန်းရံထားသော အရည်ကြည်ဖြစ်ပြီး Dark Reaction (Calvin Cycle) ဖြစ်ပွားကာ CO₂ ကို Glucose အဖြစ်ပြောင်းလဲပေးသည်။"
+      },
+      envelope: {
+        title: "Double Membrane Envelope",
+        desc: "အပြင်အမြှေးပါးနှင့် အတွင်းအမြှေးပါး (၂) ထပ်ပါဝင်ပြီး Chloroplast အတွင်းသို့ ဝင်ထွက်သော ပစ္စည်းများကို ထိန်းချုပ်ပေးသည်။"
+      }
+    };
+    document.querySelectorAll(".cp-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-cp");
+        document.querySelectorAll(".cp-btn").forEach((b) => {
+          b.className = b === btn
+            ? "cp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white"
+            : "cp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700";
+        });
+        document.getElementById("cpTitle").textContent = CP_INFO[key].title;
+        document.getElementById("cpDesc").textContent = CP_INFO[key].desc;
+      });
+    });
+
+    // Limiting Factors Simulator
+    function updateLimiting() {
+      const light = Number(document.getElementById("lightSlider").value);
+      const temp = Number(document.getElementById("tempSlider").value);
+      const co2Raw = Number(document.getElementById("co2Slider").value); // 1..12 -> 0.01%..0.12%
+
+      document.getElementById("lightVal").textContent = `${light}%`;
+      document.getElementById("tempVal").textContent = `${temp}°C`;
+      document.getElementById("co2Val").textContent = `${(co2Raw * 0.01).toFixed(2)}%`;
+
+      // Compute normalized factor caps
+      const fLight = light;
+      const fCo2 = Math.min(100, co2Raw * 12);
+      let fTemp = 100;
+      if (temp < 30) fTemp = Math.max(5, (temp / 30) * 100);
+      else if (temp <= 38) fTemp = 100;
+      else fTemp = Math.max(0, 100 - (temp - 38) * 9);
+
+      const rate = Math.round(Math.min(fLight, fCo2, fTemp));
+      document.getElementById("limitingBadge").textContent = `Rate: ${rate}%`;
+      document.getElementById("rateBar").style.width = `${rate}%`;
+
+      let msg = "";
+      if (temp >= 43) {
+        msg = "⚠ Temperature > 40°C: အင်ဇိုင်းများ Denature ဖြစ်သွားသဖြင့် Photosynthesis နှုန်း ထိုးကျသွားပါသည်။";
+      } else if (fCo2 <= fLight && fCo2 <= fTemp) {
+        msg = "Limiting Factor: CO₂ Concentration (လေထုထဲတွင် CO₂ ~0.04% သာရှိသဖြင့် အဓိက ကန့်သတ်အကြောင်းရင်း ဖြစ်နေသည်)။";
+      } else if (fLight <= fCo2 && fLight <= fTemp) {
+        msg = "Limiting Factor: Light Intensity (အလင်းရောင်အား နည်းနေသဖြင့် နှုန်းကို ကန့်သတ်ထားသည်)။";
+      } else {
+        msg = "Limiting Factor: Temperature (အပူချိန်နိမ့်နေသဖြင့် အင်ဇိုင်းလှုပ်ရှားမှု နှေးကွေးနေသည်)။";
+      }
+      document.getElementById("limitingMsg").textContent = msg;
+    }
+    ["lightSlider", "tempSlider", "co2Slider"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateLimiting);
+    });
+    updateLimiting();
+
+    // Quick Quiz
+    const QUIZ = [
+      {
+        q: "1. Where does the Dark Reaction (Calvin Cycle) take place inside a chloroplast?",
+        opts: ["Thylakoid membrane", "Stroma", "Outer membrane", "Guard cell"],
+        ans: 1
+      },
+      {
+        q: "2. How much energy is released per mole of glucose in Aerobic Respiration?",
+        opts: ["283 kJ", "1,400 kJ", "2,830 kJ", "6,800 kJ"],
+        ans: 2
+      },
+      {
+        q: "3. Which wavelengths of light are most strongly absorbed by chlorophyll?",
+        opts: ["480 nm (blue) & 700 nm (red)", "550 nm (green) only", "300 nm (UV) only", "900 nm (IR) only"],
+        ans: 0
+      }
+    ];
+    const quizBox = document.getElementById("quizContainer");
+    quizBox.innerHTML = QUIZ.map((item, idx) => `
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+        <p class="text-xs sm:text-sm font-bold text-slate-900 mb-2.5">${item.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${item.opts.map((opt, oIdx) => `
+            <button type="button" data-q="${idx}" data-o="${oIdx}" class="quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-700 hover:border-lime-500 transition">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+    quizBox.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn) return;
+      const qi = Number(btn.getAttribute("data-q"));
+      const oi = Number(btn.getAttribute("data-o"));
+      quizBox.querySelectorAll(`[data-q="${qi}"]`).forEach((s, idx) => {
+        if (idx === QUIZ[qi].ans) {
+          s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-emerald-100 border border-emerald-500 text-xs font-bold text-emerald-900";
+        } else if (idx === oi) {
+          s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-rose-100 border border-rose-400 text-xs font-semibold text-rose-900";
+        } else {
+          s.className = "quiz-opt text-left px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-400";
+        }
+      });
+    });
+
+    // 3D Chloroplast
+    function init3DChloroplast() {
+      const container = document.getElementById("chloroplast3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 2.4, 5.2);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(4, 6, 5);
+      scene.add(dLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Translucent outer envelope (flattened ellipsoid)
+      const envelope = new THREE.Mesh(
+        new THREE.SphereGeometry(1.8, 32, 24),
+        new THREE.MeshStandardMaterial({ color: 0x22c55e, transparent: true, opacity: 0.28, roughness: 0.2 })
+      );
+      envelope.scale.set(1.3, 0.65, 0.9);
+      group.add(envelope);
+
+      // Grana stacks (thylakoids)
+      const thylakoidMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.35 });
+      const stackPositions = [[-0.9, 0.2], [0, -0.2], [0.9, 0.1], [-0.4, -0.4], [0.5, 0.35]];
+      stackPositions.forEach(([sx, sz]) => {
+        for (let d = 0; d < 5; d++) {
+          const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 20), thylakoidMat);
+          disc.position.set(sx, -0.25 + d * 0.11, sz);
+          group.add(disc);
+        }
+      });
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        group.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!dragging) group.rotation.y += 0.005;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    // 3D Mitochondrion
+    function init3DMito() {
+      const container = document.getElementById("mito3d");
+      if (!container || typeof THREE === "undefined") return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(0, 2.4, 5.2);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+      const dLight = new THREE.DirectionalLight(0xffffff, 0.9);
+      dLight.position.set(4, 6, 5);
+      scene.add(dLight);
+
+      const group = new THREE.Group();
+      scene.add(group);
+
+      // Outer capsule
+      const outer = new THREE.Mesh(
+        new THREE.SphereGeometry(1.75, 32, 24),
+        new THREE.MeshStandardMaterial({ color: 0xea580c, transparent: true, opacity: 0.32 })
+      );
+      outer.scale.set(1.4, 0.7, 0.85);
+      group.add(outer);
+
+      // Folded Cristae ribs
+      const cristaeMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.4 });
+      for (let i = -3; i <= 3; i++) {
+        const fold = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.08, 12, 24), cristaeMat);
+        fold.rotation.y = Math.PI / 2;
+        fold.position.set(i * 0.45, 0, 0);
+        group.add(fold);
+      }
+
+      // Glowing ATP spheres
+      const atpMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xeab308, emissiveIntensity: 0.8 });
+      const atps = [];
+      for (let i = 0; i < 8; i++) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), atpMat);
+        s.position.set((Math.random() - 0.5) * 2.2, (Math.random() - 0.5) * 0.8, (Math.random() - 0.5) * 1.2);
+        s.userData.phase = Math.random() * Math.PI * 2;
+        group.add(s);
+        atps.push(s);
+      }
+
+      let dragging = false;
+      let lastX = 0;
+      container.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; });
+      window.addEventListener("pointerup", () => { dragging = false; });
+      container.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        group.rotation.y += (e.clientX - lastX) * 0.01;
+        lastX = e.clientX;
+      });
+
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.03;
+        atps.forEach((s) => {
+          s.position.y += Math.sin(t + s.userData.phase) * 0.004;
+        });
+        if (!dragging) group.rotation.y += 0.005;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      init3DChloroplast();
+      init3DMito();
+    });
+  </script>
+</body>
+</html>
